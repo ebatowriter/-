@@ -1,5 +1,60 @@
 /* Custom CSS for LoveCare */
 
+/* ピンクテーマのカラーパレット */
+:root {
+    /* メインカラー（ピンク系） */
+    --primary-50: #fdf2f8;
+    --primary-100: #fce7f3;
+    --primary-200: #fbcfe8;
+    --primary-300: #f9a8d4;
+    --primary-400: #f472b6;
+    --primary-500: #ec4899;   /* メインピンク */
+    --primary-600: #db2777;
+    --primary-700: #be185d;
+    --primary-800: #9d174d;
+    --primary-900: #831843;
+    
+    /* セカンダリカラー（ピンクの濃淡） */
+    --secondary-50: #fdf2f8;
+    --secondary-100: #fce7f3;
+    --secondary-200: #fbcfe8;
+    --secondary-300: #f9a8d4;
+    --secondary-400: #f472b6;
+    --secondary-500: #e879f9;   /* 紫がかったピンク */
+    --secondary-600: #d946ef;
+    --secondary-700: #c026d3;
+    --secondary-800: #a21caf;
+    --secondary-900: #86198f;
+    
+    /* アクセントカラー（成功・警告・エラー用のピンク調整版） */
+    --success-50: #fdf2f8;
+    --success-100: #fce7f3;
+    --success-500: #ec4899;   /* 成功もピンク */
+    --success-600: #db2777;
+    
+    --warning-50: #fef7ed;
+    --warning-100: #fed7aa;
+    --warning-500: #f59e0b;   /* 警告は暖色系で維持 */
+    --warning-600: #d97706;
+    
+    --error-50: #fdf2f8;
+    --error-100: #fce7f3;
+    --error-500: #ec4899;     /* エラーもピンク系 */
+    --error-600: #db2777;
+    
+    /* グレースケール */
+    --gray-50: #fafafa;
+    --gray-100: #f4f4f5;
+    --gray-200: #e4e4e7;
+    --gray-300: #d4d4d8;
+    --gray-400: #a1a1aa;
+    --gray-500: #71717a;
+    --gray-600: #52525b;
+    --gray-700: #3f3f46;
+    --gray-800: #27272a;
+    --gray-900: #18181b;
+}
+
 /* Smooth scrolling */
 html {
     scroll-behavior: smooth;
@@ -81,20 +136,28 @@ html {
     animation: bounce 2s infinite;
 }
 
-/* Custom gradient backgrounds */
+/* ピンクテーマのグラデーション背景 */
 .gradient-bg-1 {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--primary-400) 0%, var(--primary-600) 100%);
 }
 
 .gradient-bg-2 {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: linear-gradient(135deg, var(--primary-300) 0%, var(--primary-500) 100%);
 }
 
 .gradient-bg-3 {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background: linear-gradient(135deg, var(--primary-200) 0%, var(--primary-400) 100%);
 }
 
-/* Custom button styles */
+.gradient-bg-main {
+    background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+}
+
+.gradient-bg-light {
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+}
+
+/* ピンクテーマのボタンスタイル */
 .btn-glow {
     box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
     transition: all 0.3s ease;
@@ -103,6 +166,37 @@ html {
 .btn-glow:hover {
     box-shadow: 0 0 30px rgba(236, 72, 153, 0.5);
     transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary-500);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-600);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.btn-secondary {
+    background: var(--secondary-500);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-600);
+    transform: translateY(-1px);
 }
 
 /* Custom card hover effects */
