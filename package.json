@@ -1,0 +1,25 @@
+{
+  "name": "love-mental-health-subscription",
+  "version": "1.0.0",
+  "description": "恋愛メンタルヘルスサブスクリプションサービス",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=3000 --host=0.0.0.0",
+    "build": "echo 'Static site ready for deployment'",
+    "start": "live-server --port=3000 --host=0.0.0.0"
+  },
+  "keywords": [
+    "恋愛",
+    "メンタルヘルス",
+    "カウンセリング",
+    "サブスクリプション"
+  ],
+  "author": "GenSpark AI",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "pm2": "^6.0.11"
+  }
+}

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveCare | 恋愛メンタルヘルスサブスクリプション</title>
+    <meta name="description" content="恋愛の悩みとメンタルヘルスをサポートする月額4,800円のオンラインサービス。専門カウンセラーとの面談、24時間チャットサポート、瞑想コンテンツを提供。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-heart text-pink-500 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">LoveCare</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-700 hover:text-pink-500 transition duration-300">サービス概要</a>
+                    <a href="#features" class="text-gray-700 hover:text-pink-500 transition duration-300">特徴</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-pink-500 transition duration-300">料金プラン</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-500 transition duration-300">お問い合わせ</a>
+                    <button onclick="scrollToSignup()" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition duration-300">
+                        今すぐ始める
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#about" class="block py-2 text-gray-700 hover:text-pink-500">サービス概要</a>
+                <a href="#features" class="block py-2 text-gray-700 hover:text-pink-500">特徴</a>
+                <a href="#pricing" class="block py-2 text-gray-700 hover:text-pink-500">料金プラン</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-pink-500">お問い合わせ</a>
+                <button onclick="scrollToSignup()" class="w-full mt-2 bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition duration-300">
+                    今すぐ始める
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-pink-100 via-purple-50 to-indigo-100 py-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
+                    恋愛の悩みを<br>
+                    <span class="text-pink-500">心から支える</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8">
+                    月額4,800円で専門カウンセラーのサポートを受けながら<br>
+                    健やかな恋愛関係を築いていきませんか？
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4 justify-center mb-12">
+                    <button onclick="scrollToSignup()" class="bg-pink-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-pink-600 transition duration-300 shadow-lg">
+                        <i class="fas fa-heart mr-2"></i>
+                        無料体験を始める
+                    </button>
+                    <button onclick="scrollToFeatures()" class="bg-white text-pink-500 border-2 border-pink-500 px-8 py-4 rounded-full text-lg font-semibold hover:bg-pink-50 transition duration-300">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        詳しく見る
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="text-3xl font-bold text-pink-500 mb-2">月2回</div>
+                        <div class="text-gray-600">専門カウンセラーとの<br>オンライン面談</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="text-3xl font-bold text-pink-500 mb-2">24時間</div>
+                        <div class="text-gray-600">いつでも使える<br>チャットサポート</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="text-3xl font-bold text-pink-500 mb-2">¥4,800</div>
+                        <div class="text-gray-600">従来の1/2以下の<br>リーズナブルな価格</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">
+                    なぜLoveCareが<span class="text-pink-500">革新的</span>なのか
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-16">
+                    <div class="text-left">
+                        <div class="bg-pink-100 p-4 rounded-lg mb-6">
+                            <i class="fas fa-heart-broken text-pink-500 text-2xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">恋愛とメンタルヘルスの密接な関係</h3>
+                            <p class="text-gray-600">
+                                恋愛の悩みは心の健康に大きな影響を与えます。LoveCareは恋愛に特化したメンタルヘルスケアで、根本的な解決をサポートします。
+                            </p>
+                        </div>
+                        
+                        <div class="bg-green-100 p-4 rounded-lg">
+                            <i class="fas fa-yen-sign text-green-500 text-2xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">従来の1/2以下の価格</h3>
+                            <p class="text-gray-600">
+                                一般的な心理カウンセリング（1回1万円以上）と比べ、月額4,800円という手頃な価格で継続的なサポートを提供します。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-left">
+                        <div class="bg-blue-100 p-4 rounded-lg mb-6">
+                            <i class="fas fa-laptop text-blue-500 text-2xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">完全オンライン完結</h3>
+                            <p class="text-gray-600">
+                                自宅からプライベートな空間で相談できます。移動時間や待ち時間もなく、忙しい現代人にぴったりのサービスです。
+                            </p>
+                        </div>
+                        
+                        <div class="bg-purple-100 p-4 rounded-lg">
+                            <i class="fas fa-user-md text-purple-500 text-2xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">恋愛専門のプロフェッショナル</h3>
+                            <p class="text-gray-600">
+                                恋愛心理学を専門とするカウンセラーが、あなたの恋愛パターンや課題を深く理解し、的確なアドバイスを提供します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    充実した<span class="text-pink-500">サービス内容</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    月額4,800円で受けられる、包括的な恋愛メンタルヘルスサポート
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-xl transition duration-300">
+                    <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-video text-pink-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">オンライン面談</h3>
+                    <p class="text-gray-600 mb-4">月2回、恋愛専門カウンセラーとのマンツーマン面談</p>
+                    <div class="text-pink-500 font-semibold">50分 × 月2回</div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-xl transition duration-300">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-comments text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">24時間チャットサポート</h3>
+                    <p class="text-gray-600 mb-4">いつでも気軽に相談できるテキストベースのサポート</p>
+                    <div class="text-blue-500 font-semibold">24時間365日</div>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-xl transition duration-300">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-om text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">瞑想・マインドフルネス</h3>
+                    <p class="text-gray-600 mb-4">心を整える音声コンテンツとガイド付きプログラム</p>
+                    <div class="text-green-500 font-semibold">50+コンテンツ</div>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-xl transition duration-300">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">コミュニケーション改善</h3>
+                    <p class="text-gray-600 mb-4">パートナーとの関係を深める実践的プログラム</p>
+                    <div class="text-purple-500 font-semibold">ワークブック付き</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    <span class="text-pink-500">シンプル</span>な料金プラン
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    従来の心理カウンセリングの半額以下で、包括的なサポートを提供
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Standard Plan -->
+                    <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-8 rounded-2xl border-2 border-pink-200 relative">
+                        <div class="text-center">
+                            <div class="bg-pink-500 text-white px-4 py-2 rounded-full inline-block mb-6">
+                                おすすめ
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">スタンダードプラン</h3>
+                            <div class="text-4xl font-bold text-pink-500 mb-2">¥4,800</div>
+                            <div class="text-gray-600 mb-8">月額（税込）</div>
+                            
+                            <ul class="text-left space-y-4 mb-8">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-pink-500 mr-3"></i>
+                                    <span>恋愛専門カウンセラーとの月2回面談（50分）</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-pink-500 mr-3"></i>
+                                    <span>24時間チャットサポート（無制限）</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-pink-500 mr-3"></i>
+                                    <span>瞑想・マインドフルネス音声コンテンツ</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-pink-500 mr-3"></i>
+                                    <span>コミュニケーション改善プログラム</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-pink-500 mr-3"></i>
+                                    <span>専用ワークブック（PDF）</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-pink-500 mr-3"></i>
+                                    <span>初回7日間無料体験</span>
+                                </li>
+                            </ul>
+                            
+                            <button onclick="openSignupModal()" class="w-full bg-pink-500 text-white py-4 rounded-lg text-lg font-semibold hover:bg-pink-600 transition duration-300 shadow-lg">
+                                今すぐ始める
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Comparison -->
+                    <div class="bg-gray-50 p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">従来のサービスとの比較</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-gray-800">一般的な心理カウンセリング</span>
+                                    <span class="text-red-500 font-bold">¥10,000+</span>
+                                </div>
+                                <div class="text-sm text-gray-600">1回あたり / 対面のみ / 予約困難</div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-gray-800">オンラインカウンセリング</span>
+                                    <span class="text-orange-500 font-bold">¥6,000+</span>
+                                </div>
+                                <div class="text-sm text-gray-600">1回あたり / 恋愛専門ではない</div>
+                            </div>
+                            
+                            <div class="bg-pink-100 p-4 rounded-lg border-2 border-pink-300">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-gray-800">LoveCare</span>
+                                    <span class="text-pink-500 font-bold">¥4,800</span>
+                                </div>
+                                <div class="text-sm text-pink-700">月額 / 恋愛専門 / 包括サポート</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-green-100 rounded-lg">
+                            <div class="text-center">
+                                <div class="text-green-700 font-bold text-lg mb-2">月額¥4,800で</div>
+                                <div class="text-green-600">従来サービス1回分の料金で月2回のカウンセリング + 24時間サポート</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    利用者の<span class="text-pink-500">声</span>
+                </h2>
+                <p class="text-xl text-gray-600">実際にLoveCareを利用された方々の体験談</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-pink-500"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">Aさん（28歳・女性）</div>
+                            <div class="text-gray-600 text-sm">利用期間：6ヶ月</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        「パートナーとのコミュニケーションで悩んでいましたが、カウンセラーの先生のアドバイスで関係が劇的に改善しました。24時間チャットがあるので、不安な時にすぐ相談できて心強いです。」
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-blue-500"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">Bさん（32歳・男性）</div>
+                            <div class="text-gray-600 text-sm">利用期間：3ヶ月</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        「恋愛に対する不安や自信のなさで悩んでいましたが、専門のカウンセラーさんに相談することで、自分のパターンが見えてきました。料金も他のサービスより断然安くて助かります。」
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-green-500"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">Cさん（25歳・女性）</div>
+                            <div class="text-gray-600 text-sm">利用期間：4ヶ月</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        「失恋で落ち込んでいた時に始めました。瞑想のコンテンツが特に良くて、心が落ち着きます。次の恋愛に向けて前向きになれました。オンラインなので誰にも知られず相談できるのが良いですね。」
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-pink-500 to-purple-600">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    今すぐ始めて、理想の恋愛関係を築きませんか？
+                </h2>
+                <p class="text-xl text-white opacity-90 mb-8">
+                    初回7日間は完全無料。いつでもキャンセル可能です。
+                </p>
+                <button onclick="openSignupModal()" class="bg-white text-pink-500 px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-100 transition duration-300 shadow-lg">
+                    <i class="fas fa-heart mr-2"></i>
+                    無料体験を始める
+                </button>
+                <div class="mt-6 text-white opacity-80">
+                    ※クレジットカード登録不要で体験開始
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                        お問い合わせ
+                    </h2>
+                    <p class="text-xl text-gray-600">
+                        ご不明な点がございましたら、お気軽にお問い合わせください
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">お気軽にご相談ください</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-pink-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-envelope text-pink-500"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 mb-1">メール</div>
+                                    <div class="text-gray-600">support@lovecare.jp</div>
+                                    <div class="text-gray-500 text-sm">24時間受付（返信は1営業日以内）</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-comments text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 mb-1">チャットサポート</div>
+                                    <div class="text-gray-600">会員様専用</div>
+                                    <div class="text-gray-500 text-sm">24時間365日対応</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-clock text-green-500"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 mb-1">営業時間</div>
+                                    <div class="text-gray-600">平日 10:00-18:00</div>
+                                    <div class="text-gray-500 text-sm">土日祝日はメール対応のみ</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-pink-50 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">よくある質問</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• カウンセリングはどのような形式ですか？</li>
+                                <li>• 途中解約は可能ですか？</li>
+                                <li>• プライバシーは保護されますか？</li>
+                                <li>• カウンセラーの変更は可能ですか？</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div>
+                        <form id="contact-form" class="bg-gray-50 p-8 rounded-xl">
+                            <div class="mb-6">
+                                <label for="name" class="block text-gray-700 font-semibold mb-2">お名前 *</label>
+                                <input type="text" id="name" name="name" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="email" class="block text-gray-700 font-semibold mb-2">メールアドレス *</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="subject" class="block text-gray-700 font-semibold mb-2">お問い合わせ種別</label>
+                                <select id="subject" name="subject"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                                    <option value="">選択してください</option>
+                                    <option value="service">サービス内容について</option>
+                                    <option value="pricing">料金について</option>
+                                    <option value="technical">技術的な問題</option>
+                                    <option value="other">その他</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 font-semibold mb-2">お問い合わせ内容 *</label>
+                                <textarea id="message" name="message" rows="5" required
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                送信する
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-heart text-pink-500 text-2xl"></i>
+                        <h3 class="text-xl font-bold">LoveCare</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        恋愛メンタルヘルスサブスクリプションサービス
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-500"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white">サービス概要</a></li>
+                        <li><a href="#features" class="hover:text-white">機能一覧</a></li>
+                        <li><a href="#pricing" class="hover:text-white">料金プラン</a></li>
+                        <li><a href="#" class="hover:text-white">よくある質問</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">サポート</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#contact" class="hover:text-white">お問い合わせ</a></li>
+                        <li><a href="#" class="hover:text-white">ヘルプセンター</a></li>
+                        <li><a href="#" class="hover:text-white">利用規約</a></li>
+                        <li><a href="#" class="hover:text-white">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">会社情報</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">運営会社</a></li>
+                        <li><a href="#" class="hover:text-white">採用情報</a></li>
+                        <li><a href="#" class="hover:text-white">ニュース</a></li>
+                        <li><a href="#" class="hover:text-white">パートナー</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LoveCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-8 relative">
+                <button onclick="closeSignupModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                
+                <div class="text-center mb-6">
+                    <i class="fas fa-heart text-pink-500 text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">無料体験を始める</h3>
+                    <p class="text-gray-600">7日間完全無料でお試しいただけます</p>
+                </div>
+                
+                <form id="signup-form">
+                    <div class="mb-4">
+                        <label for="signup-name" class="block text-gray-700 font-semibold mb-2">お名前 *</label>
+                        <input type="text" id="signup-name" name="name" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="signup-email" class="block text-gray-700 font-semibold mb-2">メールアドレス *</label>
+                        <input type="email" id="signup-email" name="email" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="signup-phone" class="block text-gray-700 font-semibold mb-2">電話番号</label>
+                        <input type="tel" id="signup-phone" name="phone"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="flex items-start">
+                            <input type="checkbox" required class="mt-1 mr-2">
+                            <span class="text-sm text-gray-600">
+                                <a href="#" class="text-pink-500 hover:underline">利用規約</a>および
+                                <a href="#" class="text-pink-500 hover:underline">プライバシーポリシー</a>に同意します
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
+                        無料体験を開始する
+                    </button>
+                </form>
+                
+                <div class="mt-4 text-center text-sm text-gray-500">
+                    7日後に自動的に月額4,800円のプランに移行します<br>
+                    体験期間中はいつでもキャンセル可能です
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
