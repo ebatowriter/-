@@ -126,7 +126,7 @@ async function handleContactFormSubmit(e) {
     }
 }
 
-// Signup Form Submit Handler
+// Signup Form Submit Handler (Firebase + Stripe統合)
 async function handleSignupFormSubmit(e) {
     e.preventDefault();
     
@@ -155,21 +155,45 @@ async function handleSignupFormSubmit(e) {
     submitBtn.disabled = true;
     
     try {
-        // Simulate API call
-        await simulateApiCall(3000);
+        // Firebase認証でアカウント作成
+        const signupResult = await window.authService.signUp(
+            formObject.email, 
+            'temporary-password-' + Math.random().toString(36), // 仮パスワード
+            {
+                displayName: formObject.name,
+                phone: formObject.phone || '',
+                concerns: ['general'] // デフォルトの悩み
+            }
+        );
         
-        // Close modal and show success
-        closeSignupModal();
-        showNotification('無料体験の申し込みが完了しました！ご登録のメールアドレスに詳細をお送りしました。', 'success');
-        
-        // Redirect to success page or show next steps
-        setTimeout(() => {
-            showWelcomeModal();
-        }, 2000);
+        if (signupResult.success) {
+            // Close signup modal
+            closeSignupModal();
+            
+            // Stripe決済システムへ進む
+            if (window.paymentService) {
+                const paymentResult = await window.paymentService.createSubscription();
+                
+                if (paymentResult.success) {
+                    showWelcomeModal();
+                } else {
+                    showNotification('決済設定をスキップして、ダッシュボードにアクセスできます。', 'info');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                }
+            } else {
+                // Payment service not available - show welcome
+                showWelcomeModal();
+            }
+            
+        } else {
+            throw new Error(signupResult.error);
+        }
         
     } catch (error) {
         console.error('Signup form submission error:', error);
-        showNotification('申し込みに失敗しました。もう一度お試しください。', 'error');
+        showNotification('申し込みに失敗しました: ' + error.message, 'error');
     } finally {
         // Restore button state
         submitBtn.innerHTML = originalText;

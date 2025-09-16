@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveCare 会員ダッシュボード</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-40">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-heart text-pink-500 text-2xl"></i>
+                    <a href="index.html" class="text-2xl font-bold text-gray-800">LoveCare</a>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <div class="hidden md:flex items-center space-x-4">
+                        <span class="user-info text-gray-700"></span>
+                        <div class="subscription-status"></div>
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="user-menu-btn" class="flex items-center space-x-2 text-gray-700 hover:text-pink-500">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        
+                        <div id="user-menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-pink-50">プロフィール設定</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-pink-50">請求設定</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-pink-50">サポート</a>
+                            <hr class="my-2">
+                            <button onclick="authService.logout()" class="block w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">
+                                ログアウト
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 auth-required" style="display: none;">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                おかえりなさい、<span class="user-info text-pink-600"></span>さん
+            </h1>
+            <p class="text-gray-600">今日もあなたの恋愛関係をサポートします</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">サブスクリプション</p>
+                        <div class="subscription-status mt-1"></div>
+                    </div>
+                    <i class="fas fa-crown text-pink-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">今月のセッション</p>
+                        <p class="text-2xl font-bold text-blue-600" id="monthly-sessions">2</p>
+                    </div>
+                    <i class="fas fa-video text-blue-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">チャットメッセージ</p>
+                        <p class="text-2xl font-bold text-green-600" id="chat-messages">24</p>
+                    </div>
+                    <i class="fas fa-comments text-green-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">瞑想時間</p>
+                        <p class="text-2xl font-bold text-purple-600" id="meditation-time">45分</p>
+                    </div>
+                    <i class="fas fa-om text-purple-500 text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Upcoming Sessions -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">
+                            <i class="fas fa-calendar-alt text-pink-500 mr-2"></i>
+                            予定されているセッション
+                        </h2>
+                        <button onclick="bookNewSession()" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition duration-300">
+                            新規予約
+                        </button>
+                    </div>
+                    
+                    <div id="upcoming-sessions" class="space-y-4">
+                        <!-- セッション情報は動的に追加 -->
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user-md text-pink-500"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">佐藤 花子カウンセラー</h3>
+                                        <p class="text-gray-600">2024年1月20日 (土) 14:00-14:50</p>
+                                        <p class="text-sm text-gray-500">恋愛コミュニケーション相談</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                        参加
+                                    </button>
+                                    <button class="bg-gray-500 text-white px-3 py-1 rounded text-sm hover:bg-gray-600">
+                                        変更
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Chat Messages -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">
+                            <i class="fas fa-comments text-green-500 mr-2"></i>
+                            最近のチャット
+                        </h2>
+                        <button onclick="openChat()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300">
+                            チャットを開く
+                        </button>
+                    </div>
+                    
+                    <div id="recent-messages" class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user-md text-green-500 text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-gray-100 rounded-lg p-3">
+                                    <p class="text-gray-800">こんにちは！今日の調子はいかがですか？何かお悩みがありましたらお気軽にお話しください。</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">佐藤カウンセラー • 2時間前</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 flex-row-reverse">
+                            <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-pink-500 text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-pink-100 rounded-lg p-3">
+                                    <p class="text-gray-800">ありがとうございます。パートナーとの関係で少し悩んでいることがあります。</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1 text-right">あなた • 1時間前</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-bolt text-yellow-500 mr-2"></i>
+                        クイックアクション
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <button onclick="bookEmergencySession()" class="w-full bg-red-500 text-white p-3 rounded-lg hover:bg-red-600 transition duration-300 text-left">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            緊急相談を予約
+                        </button>
+                        
+                        <button onclick="openChat()" class="w-full bg-green-500 text-white p-3 rounded-lg hover:bg-green-600 transition duration-300 text-left">
+                            <i class="fas fa-comments mr-2"></i>
+                            チャットで相談
+                        </button>
+                        
+                        <button onclick="startMeditation()" class="w-full bg-purple-500 text-white p-3 rounded-lg hover:bg-purple-600 transition duration-300 text-left">
+                            <i class="fas fa-om mr-2"></i>
+                            瞑想を始める
+                        </button>
+                        
+                        <button onclick="downloadWorkbook()" class="w-full bg-blue-500 text-white p-3 rounded-lg hover:bg-blue-600 transition duration-300 text-left">
+                            <i class="fas fa-download mr-2"></i>
+                            ワークブック
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meditation Library -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-om text-purple-500 mr-2"></i>
+                        瞑想ライブラリ
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:bg-purple-50 cursor-pointer" onclick="playMeditation('anxiety')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">恋愛不安の緩和</h3>
+                                    <p class="text-sm text-gray-600">15分 • 初級</p>
+                                </div>
+                                <i class="fas fa-play-circle text-purple-500 text-2xl"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 hover:bg-purple-50 cursor-pointer" onclick="playMeditation('self-love')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">自己肯定感向上</h3>
+                                    <p class="text-sm text-gray-600">20分 • 中級</p>
+                                </div>
+                                <i class="fas fa-play-circle text-purple-500 text-2xl"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 hover:bg-purple-50 cursor-pointer" onclick="playMeditation('communication')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">関係性改善</h3>
+                                    <p class="text-sm text-gray-600">12分 • 初級</p>
+                                </div>
+                                <i class="fas fa-play-circle text-purple-500 text-2xl"></i>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full text-purple-500 border border-purple-500 py-2 rounded-lg hover:bg-purple-50 transition duration-300">
+                            すべて見る
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subscription Info -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-crown text-yellow-500 mr-2"></i>
+                        サブスクリプション
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <div class="subscription-status mb-2"></div>
+                            <p class="text-gray-600 text-sm" id="subscription-details">次回更新: 2024年1月27日</p>
+                        </div>
+                        
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>今月の利用</span>
+                                <span>2/2 セッション</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-pink-500 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <button onclick="manageBilling()" class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition duration-300 text-sm">
+                                請求設定を管理
+                            </button>
+                            <button onclick="cancelSubscription()" class="w-full text-red-500 border border-red-500 py-2 rounded-lg hover:bg-red-50 transition duration-300 text-sm">
+                                一時停止・解約
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Required Message -->
+    <div class="guest-only container mx-auto px-4 py-16 text-center">
+        <div class="max-w-md mx-auto">
+            <i class="fas fa-lock text-6xl text-gray-400 mb-6"></i>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">ログインが必要です</h2>
+            <p class="text-gray-600 mb-8">ダッシュボードにアクセスするには、アカウントにログインしてください。</p>
+            <div class="space-y-4">
+                <button onclick="authService.showAuthModal()" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
+                    ログイン / 新規登録
+                </button>
+                <a href="index.html" class="block w-full bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition duration-300">
+                    ホームに戻る
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    
+    <script>
+        // User menu toggle
+        document.getElementById('user-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('user-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('user-menu');
+            const button = document.getElementById('user-menu-btn');
+            if (!button.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
