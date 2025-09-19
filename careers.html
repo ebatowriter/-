@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>採用情報 | LoveCare - 恋愛の悩みを解決するメンタルヘルスケア</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+        }
+        
+        .bg-pink-gradient {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+        }
+        
+        .text-pink-primary {
+            color: var(--pink-600);
+        }
+        
+        .bg-pink-primary {
+            background-color: var(--pink-600);
+        }
+        
+        .border-pink-primary {
+            border-color: var(--pink-600);
+        }
+        
+        .hover\\:bg-pink-700:hover {
+            background-color: var(--pink-700);
+        }
+        
+        .bg-pink-50 {
+            background-color: var(--pink-50);
+        }
+        
+        .text-pink-800 {
+            color: var(--pink-800);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+    <!-- ナビゲーション -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-pink-primary">LoveCare</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ホーム</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ダッシュボード</a>
+                    <a href="company.html" class="text-gray-700 hover:text-pink-primary transition duration-300">会社情報</a>
+                    <a href="careers.html" class="text-pink-primary font-semibold">採用情報</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-pink-primary transition duration-300">お問い合わせ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-primary focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="bg-pink-gradient text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">一緒に愛ある世界を作りませんか</h1>
+                <p class="text-xl mb-8">LoveCareで、メンタルヘルスケアの新しいかたちを創造する仲間を募集しています</p>
+                <div class="flex justify-center items-center space-x-4">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-lg font-semibold">Join LoveCare Team</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="py-12">
+        <div class="container mx-auto px-6">
+            
+            <!-- ミッションセクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-pink-primary mb-6">私たちのミッション</h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            恋愛における悩みや不安を抱える全ての人に、専門的で温かいサポートを提供し、<br>
+                            愛に満ちた人間関係を築くお手伝いをすることが私たちの使命です。
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">愛と共感</h3>
+                            <p class="text-gray-600">すべての人の気持ちに寄り添い、理解し、支え合う文化</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">専門性と成長</h3>
+                            <p class="text-gray-600">継続的な学習と専門知識の向上を大切にする環境</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">チームワーク</h3>
+                            <p class="text-gray-600">多様な背景を持つメンバーが協力し、イノベーションを創出</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 募集職種セクション -->
+            <section class="max-w-6xl mx-auto mb-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-pink-primary mb-6">募集中の職種</h2>
+                    <p class="text-lg text-gray-600">現在募集中のポジションです。あなたのスキルと情熱を活かせる場所があります。</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- カウンセラー -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">カウンセラー</h3>
+                                <p class="text-gray-600 mb-4">恋愛の悩みに特化したオンラインカウンセリングを提供していただきます。</p>
+                                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                                    <li>• 臨床心理士・公認心理師などの資格保有者</li>
+                                    <li>• カウンセリング経験3年以上</li>
+                                    <li>• オンラインツールの利用経験</li>
+                                    <li>• 恋愛・人間関係の分野に興味がある方</li>
+                                </ul>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-pink-primary font-semibold">正社員・業務委託</span>
+                                    <button class="bg-pink-primary text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition duration-300">
+                                        詳細を見る
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- フロントエンドエンジニア -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM14 9a1 1 0 100 2h2a1 1 0 100-2h-2z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">フロントエンドエンジニア</h3>
+                                <p class="text-gray-600 mb-4">ユーザーにとって使いやすく美しいUIを開発していただきます。</p>
+                                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                                    <li>• React, Vue.js, Angular等の経験2年以上</li>
+                                    <li>• HTML/CSS/JavaScriptの深い理解</li>
+                                    <li>• レスポンシブデザインの実装経験</li>
+                                    <li>• UX/UIデザインへの理解</li>
+                                </ul>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-pink-primary font-semibold">正社員</span>
+                                    <button class="bg-pink-primary text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition duration-300">
+                                        詳細を見る
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- バックエンドエンジニア -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">バックエンドエンジニア</h3>
+                                <p class="text-gray-600 mb-4">スケーラブルなサーバーサイドシステムの構築を担当していただきます。</p>
+                                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                                    <li>• Node.js, Python, Go等の経験3年以上</li>
+                                    <li>• データベース設計・運用経験</li>
+                                    <li>• AWS, GCP等のクラウド経験</li>
+                                    <li>• API設計・開発経験</li>
+                                </ul>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-pink-primary font-semibold">正社員</span>
+                                    <button class="bg-pink-primary text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition duration-300">
+                                        詳細を見る
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UIUXデザイナー -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">UI/UXデザイナー</h3>
+                                <p class="text-gray-600 mb-4">ユーザー中心のデザイン思考でサービスの体験を向上させていただきます。</p>
+                                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                                    <li>• Figma, Sketch, Adobe XD等の実務経験</li>
+                                    <li>• ユーザーリサーチ・ユーザビリティテスト経験</li>
+                                    <li>• プロトタイピング・ワイヤーフレーム作成</li>
+                                    <li>• メンタルヘルス分野への関心</li>
+                                </ul>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-pink-primary font-semibold">正社員・契約社員</span>
+                                    <button class="bg-pink-primary text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition duration-300">
+                                        詳細を見る
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 働く環境セクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8 text-center">働く環境・福利厚生</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">🏢 働き方</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• フルリモートワーク可能</li>
+                                <li>• フレックスタイム制度</li>
+                                <li>• オフィス（恵比寿）との併用も可能</li>
+                                <li>• 副業・兼業可能（要相談）</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">💰 待遇・福利厚生</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• 競争力のある給与水準</li>
+                                <li>• 賞与年2回</li>
+                                <li>• 各種社会保険完備</li>
+                                <li>• 交通費全額支給</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">📚 成長支援</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• 資格取得支援制度</li>
+                                <li>• 外部研修・カンファレンス参加支援</li>
+                                <li>• 書籍購入補助</li>
+                                <li>• メンター制度</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">🌟 その他</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• 定期的なチームビルディング</li>
+                                <li>• 健康診断・ストレスチェック</li>
+                                <li>• カウンセリングサービス利用可能</li>
+                                <li>• 産休・育休制度充実</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 選考プロセスセクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8 text-center">選考プロセス</h2>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-between space-y-8 md:space-y-0 md:space-x-8">
+                        <div class="text-center flex-1">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-pink-primary font-bold text-xl">1</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">エントリー</h3>
+                            <p class="text-sm text-gray-600">応募フォームまたはメールでご応募ください</p>
+                        </div>
+
+                        <svg class="w-8 h-8 text-pink-300 transform rotate-90 md:rotate-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                        </svg>
+
+                        <div class="text-center flex-1">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-pink-primary font-bold text-xl">2</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">書類選考</h3>
+                            <p class="text-sm text-gray-600">履歴書・職務経歴書の審査（1週間程度）</p>
+                        </div>
+
+                        <svg class="w-8 h-8 text-pink-300 transform rotate-90 md:rotate-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                        </svg>
+
+                        <div class="text-center flex-1">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-pink-primary font-bold text-xl">3</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">面接</h3>
+                            <p class="text-sm text-gray-600">オンライン面接（1-2回）</p>
+                        </div>
+
+                        <svg class="w-8 h-8 text-pink-300 transform rotate-90 md:rotate-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                        </svg>
+
+                        <div class="text-center flex-1">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-pink-primary font-bold text-xl">4</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">内定</h3>
+                            <p class="text-sm text-gray-600">条件面談・入社日調整</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 応募セクション -->
+            <section class="max-w-4xl mx-auto">
+                <div class="bg-pink-gradient text-white rounded-lg p-8 text-center">
+                    <h2 class="text-2xl font-bold mb-4">一緒に愛ある世界を創りませんか</h2>
+                    <p class="text-lg mb-8">あなたの専門スキルと情熱を活かして、多くの人の恋愛と人生をサポートしませんか。</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="mailto:careers@lovecare.co.jp" class="bg-white text-pink-primary px-8 py-3 rounded-lg hover:bg-gray-100 transition duration-300 font-semibold">
+                            メールで応募する
+                        </a>
+                        <a href="contact.html" class="border border-white text-white px-8 py-3 rounded-lg hover:bg-pink-700 transition duration-300 font-semibold">
+                            お問い合わせ
+                        </a>
+                    </div>
+                    
+                    <div class="mt-6 text-sm">
+                        <p>応募先: careers@lovecare.co.jp</p>
+                        <p>件名: 【応募】職種名 - お名前</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-pink-primary mb-4">LoveCare</h3>
+                    <p class="text-gray-300">恋愛の悩みを専門とするメンタルヘルスケアサービス</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">カウンセリング</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">チャット相談</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">瞑想コンテンツ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サポート</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="help.html" class="hover:text-pink-primary transition duration-300">ヘルプ・FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-pink-primary transition duration-300">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">企業情報</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="company.html" class="hover:text-pink-primary transition duration-300">会社概要</a></li>
+                        <li><a href="careers.html" class="hover:text-pink-primary transition duration-300">採用情報</a></li>
+                        <li><a href="news.html" class="hover:text-pink-primary transition duration-300">ニュース</a></li>
+                        <li><a href="partners.html" class="hover:text-pink-primary transition duration-300">パートナー</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 LoveCare株式会社. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの制御
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

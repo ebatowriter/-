@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パートナー | LoveCare - 恋愛の悩みを解決するメンタルヘルスケア</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+        }
+        
+        .bg-pink-gradient {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+        }
+        
+        .text-pink-primary {
+            color: var(--pink-600);
+        }
+        
+        .bg-pink-primary {
+            background-color: var(--pink-600);
+        }
+        
+        .border-pink-primary {
+            border-color: var(--pink-600);
+        }
+        
+        .hover\\:bg-pink-700:hover {
+            background-color: var(--pink-700);
+        }
+        
+        .bg-pink-50 {
+            background-color: var(--pink-50);
+        }
+        
+        .text-pink-800 {
+            color: var(--pink-800);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+    <!-- ナビゲーション -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-pink-primary">LoveCare</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ホーム</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ダッシュボード</a>
+                    <a href="company.html" class="text-gray-700 hover:text-pink-primary transition duration-300">会社情報</a>
+                    <a href="partners.html" class="text-pink-primary font-semibold">パートナー</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-pink-primary transition duration-300">お問い合わせ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-primary focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="bg-pink-gradient text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">パートナーシップ</h1>
+                <p class="text-xl mb-8">LoveCareと共に、愛ある世界の実現を目指すパートナー企業・団体をご紹介します</p>
+                <div class="flex justify-center items-center space-x-4">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                    </svg>
+                    <span class="text-lg font-semibold">Together for Love & Care</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="py-12">
+        <div class="container mx-auto px-6">
+            
+            <!-- パートナーシップの価値セクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8 text-center">パートナーシップの価値</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">共通のミッション</h3>
+                            <p class="text-gray-600">メンタルヘルスケアの向上という共通の目標に向かって協力</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">相互成長</h3>
+                            <p class="text-gray-600">お互いの専門性を活かし、サービス品質向上を実現</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">社会的インパクト</h3>
+                            <p class="text-gray-600">より多くの人に愛とケアを届け、社会全体の幸福度向上に貢献</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 主要パートナーセクション -->
+            <section class="max-w-6xl mx-auto mb-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-pink-primary mb-6">主要パートナー</h2>
+                    <p class="text-lg text-gray-600">LoveCareと共に歩む信頼できるパートナー企業・団体です</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 技術パートナー -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
+                        <div class="text-center">
+                            <div class="bg-blue-100 w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <span class="text-blue-600 font-bold text-xl">AWS</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Amazon Web Services</h3>
+                            <p class="text-sm text-gray-500 mb-4">技術パートナー</p>
+                            <p class="text-gray-600 mb-6">
+                                クラウドインフラストラクチャとAIサービスを提供いただき、安全で拡張性の高いプラットフォームを構築しています。
+                            </p>
+                            <span class="text-pink-primary text-sm font-semibold">クラウド・AI技術</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
+                        <div class="text-center">
+                            <div class="bg-red-100 w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <span class="text-red-600 font-bold text-lg">Stripe</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Stripe Inc.</h3>
+                            <p class="text-sm text-gray-500 mb-4">決済パートナー</p>
+                            <p class="text-gray-600 mb-6">
+                                セキュアな決済処理システムを提供いただき、ユーザーの皆様に安心してご利用いただける決済環境を実現しています。
+                            </p>
+                            <span class="text-pink-primary text-sm font-semibold">決済・金融技術</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
+                        <div class="text-center">
+                            <div class="bg-green-100 w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <span class="text-green-600 font-bold text-lg">Zoom</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Zoom Communications</h3>
+                            <p class="text-sm text-gray-500 mb-4">コミュニケーションパートナー</p>
+                            <p class="text-gray-600 mb-6">
+                                高品質なビデオ通話技術により、カウンセラーとユーザーの皆様をつなぐプラットフォームを提供いただいています。
+                            </p>
+                            <span class="text-pink-primary text-sm font-semibold">コミュニケーション技術</span>
+                        </div>
+                    </div>
+
+                    <!-- 学術パートナー -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
+                        <div class="text-center">
+                            <div class="bg-indigo-100 w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <span class="text-indigo-600 font-bold text-sm">東大</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">東京大学心理学研究室</h3>
+                            <p class="text-sm text-gray-500 mb-4">学術パートナー</p>
+                            <p class="text-gray-600 mb-6">
+                                恋愛心理学とメンタルヘルスの研究において協力し、科学的根拠に基づくサービス開発を行っています。
+                            </p>
+                            <span class="text-pink-primary text-sm font-semibold">心理学研究</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
+                        <div class="text-center">
+                            <div class="bg-purple-100 w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <span class="text-purple-600 font-bold text-sm">早大</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">早稲田大学人間科学部</h3>
+                            <p class="text-sm text-gray-500 mb-4">学術パートナー</p>
+                            <p class="text-gray-600 mb-6">
+                                人間関係とコミュニケーションの研究分野で協力し、より効果的なカウンセリング手法の開発を進めています。
+                            </p>
+                            <span class="text-pink-primary text-sm font-semibold">人間科学研究</span>
+                        </div>
+                    </div>
+
+                    <!-- 医療パートナー -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
+                        <div class="text-center">
+                            <div class="bg-teal-100 w-20 h-20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-10 h-10 text-teal-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">メンタルクリニック渋谷</h3>
+                            <p class="text-sm text-gray-500 mb-4">医療パートナー</p>
+                            <p class="text-gray-600 mb-6">
+                                より専門的な治療が必要な場合の紹介先として提携し、包括的なメンタルヘルスケアを提供しています。
+                            </p>
+                            <span class="text-pink-primary text-sm font-semibold">精神医療</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- パートナープログラムセクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8 text-center">パートナープログラム</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-6">🤝 技術パートナープログラム</h3>
+                            <ul class="space-y-4 text-gray-600">
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>API連携による技術統合</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>共同開発プロジェクト</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>技術的サポートと相互支援</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>優先的な技術情報共有</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-6">🏥 医療・学術パートナープログラム</h3>
+                            <ul class="space-y-4 text-gray-600">
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>共同研究プロジェクト</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>専門医・研究者による監修</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>患者・ユーザー紹介制度</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-pink-primary mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>学術論文・研究成果の共有</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 提携についてセクション -->
+            <section class="max-w-4xl mx-auto">
+                <div class="bg-pink-gradient text-white rounded-lg p-8 text-center">
+                    <h2 class="text-2xl font-bold mb-4">パートナーシップのご相談</h2>
+                    <p class="text-lg mb-8">LoveCareと共に、メンタルヘルスケアの未来を創造しませんか。<br>技術提携、学術連携、医療連携など、様々な形でのパートナーシップをお待ちしています。</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="mailto:partnerships@lovecare.co.jp" class="bg-white text-pink-primary px-8 py-3 rounded-lg hover:bg-gray-100 transition duration-300 font-semibold">
+                            パートナーシップ相談
+                        </a>
+                        <a href="contact.html" class="border border-white text-white px-8 py-3 rounded-lg hover:bg-pink-700 transition duration-300 font-semibold">
+                            お問い合わせ
+                        </a>
+                    </div>
+                    
+                    <div class="mt-6 text-sm">
+                        <p>パートナーシップ担当: partnerships@lovecare.co.jp</p>
+                        <p>お気軽にお問い合わせください</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-pink-primary mb-4">LoveCare</h3>
+                    <p class="text-gray-300">恋愛の悩みを専門とするメンタルヘルスケアサービス</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">カウンセリング</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">チャット相談</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">瞑想コンテンツ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サポート</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="help.html" class="hover:text-pink-primary transition duration-300">ヘルプ・FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-pink-primary transition duration-300">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">企業情報</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="company.html" class="hover:text-pink-primary transition duration-300">会社概要</a></li>
+                        <li><a href="careers.html" class="hover:text-pink-primary transition duration-300">採用情報</a></li>
+                        <li><a href="news.html" class="hover:text-pink-primary transition duration-300">ニュース</a></li>
+                        <li><a href="partners.html" class="hover:text-pink-primary transition duration-300">パートナー</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 LoveCare株式会社. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの制御
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

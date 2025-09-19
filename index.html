@@ -34,14 +34,31 @@
                     <h1 class="text-2xl font-bold text-gray-800">LoveCare</h1>
                 </div>
                 
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-gray-700 hover:text-pink-500 transition duration-300">サービス概要</a>
-                    <a href="#features" class="text-gray-700 hover:text-pink-500 transition duration-300">特徴</a>
-                    <a href="#pricing" class="text-gray-700 hover:text-pink-500 transition duration-300">料金プラン</a>
-                    <a href="#contact" class="text-gray-700 hover:text-pink-500 transition duration-300">お問い合わせ</a>
-                    <button onclick="scrollToSignup()" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition duration-300">
-                        今すぐ始める
-                    </button>
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                            サービス <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300">
+                            <a href="dashboard.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ダッシュボード</a>
+                            <a href="help.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ヘルプセンター</a>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                            企業情報 <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300">
+                            <a href="company.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">会社概要</a>
+                            <a href="news.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ニュース</a>
+                            <a href="careers.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">採用情報</a>
+                            <a href="partners.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">パートナー</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="text-gray-700 hover:text-pink-500 transition duration-300">お問い合わせ</a>
+                    <a href="register.html" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition duration-300">
+                        無料登録
+                    </a>
                 </div>
                 
                 <!-- Mobile menu button -->
@@ -541,20 +558,20 @@
                 <div>
                     <h4 class="font-bold mb-4">サポート</h4>
                     <ul class="space-y-2 text-gray-400">
-                        <li><a href="#contact" class="hover:text-white">お問い合わせ</a></li>
-                        <li><a href="#" class="hover:text-white">ヘルプセンター</a></li>
-                        <li><a href="#" class="hover:text-white">利用規約</a></li>
-                        <li><a href="#" class="hover:text-white">プライバシーポリシー</a></li>
+                        <li><a href="contact.html" class="hover:text-white">お問い合わせ</a></li>
+                        <li><a href="help.html" class="hover:text-white">ヘルプセンター</a></li>
+                        <li><a href="terms-of-service.html" class="hover:text-white">利用規約</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-white">プライバシーポリシー</a></li>
                     </ul>
                 </div>
                 
                 <div>
                     <h4 class="font-bold mb-4">会社情報</h4>
                     <ul class="space-y-2 text-gray-400">
-                        <li><a href="#" class="hover:text-white">運営会社</a></li>
-                        <li><a href="#" class="hover:text-white">採用情報</a></li>
-                        <li><a href="#" class="hover:text-white">ニュース</a></li>
-                        <li><a href="#" class="hover:text-white">パートナー</a></li>
+                        <li><a href="company.html" class="hover:text-white">会社概要</a></li>
+                        <li><a href="careers.html" class="hover:text-white">採用情報</a></li>
+                        <li><a href="news.html" class="hover:text-white">ニュース</a></li>
+                        <li><a href="partners.html" class="hover:text-white">パートナー</a></li>
                     </ul>
                 </div>
             </div>

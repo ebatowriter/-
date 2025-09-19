@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ニュース | LoveCare - 恋愛の悩みを解決するメンタルヘルスケア</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+        }
+        
+        .bg-pink-gradient {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+        }
+        
+        .text-pink-primary {
+            color: var(--pink-600);
+        }
+        
+        .bg-pink-primary {
+            background-color: var(--pink-600);
+        }
+        
+        .border-pink-primary {
+            border-color: var(--pink-600);
+        }
+        
+        .hover\\:bg-pink-700:hover {
+            background-color: var(--pink-700);
+        }
+        
+        .bg-pink-50 {
+            background-color: var(--pink-50);
+        }
+        
+        .text-pink-800 {
+            color: var(--pink-800);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+    <!-- ナビゲーション -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-pink-primary">LoveCare</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ホーム</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ダッシュボード</a>
+                    <a href="company.html" class="text-gray-700 hover:text-pink-primary transition duration-300">会社情報</a>
+                    <a href="news.html" class="text-pink-primary font-semibold">ニュース</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-pink-primary transition duration-300">お問い合わせ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-primary focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヘッダーセクション -->
+    <section class="bg-pink-gradient text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">ニュース・お知らせ</h1>
+                <p class="text-xl mb-8">LoveCareの最新情報やサービスアップデート、メンタルヘルスに関する情報をお届けします</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="py-12">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- カテゴリーフィルター -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <div class="flex flex-wrap items-center space-x-4">
+                        <span class="text-gray-700 font-semibold mb-2 md:mb-0">カテゴリー:</span>
+                        <button onclick="filterNews('all')" class="news-filter active bg-pink-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-pink-700 transition duration-300 mb-2 md:mb-0">
+                            すべて
+                        </button>
+                        <button onclick="filterNews('service')" class="news-filter border border-pink-primary text-pink-primary px-4 py-2 rounded-lg text-sm hover:bg-pink-50 transition duration-300 mb-2 md:mb-0">
+                            サービス
+                        </button>
+                        <button onclick="filterNews('company')" class="news-filter border border-pink-primary text-pink-primary px-4 py-2 rounded-lg text-sm hover:bg-pink-50 transition duration-300 mb-2 md:mb-0">
+                            会社
+                        </button>
+                        <button onclick="filterNews('media')" class="news-filter border border-pink-primary text-pink-primary px-4 py-2 rounded-lg text-sm hover:bg-pink-50 transition duration-300 mb-2 md:mb-0">
+                            メディア
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ニュース記事一覧 -->
+                <div class="space-y-8">
+                    
+                    <!-- 最新ニュース -->
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="service">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-pink-100 text-pink-primary px-3 py-1 rounded-full text-sm font-semibold">サービス</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年9月19日</time>
+                                    <span class="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-semibold">NEW</span>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">AIカウンセリング機能ベータ版をリリースしました</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    LoveCareでは、より多くの方に心のサポートをお届けするため、AI技術を活用したカウンセリング機能のベータ版をリリースいたします。24時間365日いつでもご利用いただけます。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="company">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">会社</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年9月15日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">シリーズA資金調達完了のお知らせ</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    この度、LoveCare株式会社は複数のベンチャーキャピタルから総額5億円のシリーズA資金調達を完了いたしました。今回調達した資金により、サービスの機能拡充と全国展開を加速してまいります。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="service">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-pink-100 text-pink-primary px-3 py-1 rounded-full text-sm font-semibold">サービス</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年9月10日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">瞑想コンテンツライブラリを大幅拡充しました</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    恋愛における不安やストレスを軽減するための瞑想コンテンツを50種類以上追加いたしました。初心者から上級者まで、様々なレベルに対応したプログラムをご用意しています。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="media">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">メディア</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年9月5日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">日本経済新聞にCEOインタビューが掲載されました</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    当社代表取締役の田中愛子が日本経済新聞の「スタートアップの挑戦」特集にて、恋愛特化型メンタルヘルスケアの可能性について語りました。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="company">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">会社</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年8月28日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">カウンセラー10名の新規採用を決定</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    サービス拡大に伴い、恋愛・人間関係分野に専門性を持つカウンセラー10名の採用を決定いたしました。より多くの皆様に質の高いカウンセリングサービスをお届けしてまいります。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="service">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-pink-100 text-pink-primary px-3 py-1 rounded-full text-sm font-semibold">サービス</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年8月20日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">リアルタイムチャット機能を正式リリース</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    カウンセラーとのリアルタイムチャット機能を正式リリースいたしました。緊急時や気軽に相談したい時に、24時間365日ご利用いただけます。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="media">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">メディア</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年8月15日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">TechCrunch Japanに掲載されました</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    TechCrunch Japanにて、LoveCareの恋愛特化型メンタルヘルスケアサービスについて詳しく紹介していただきました。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-item bg-white rounded-lg shadow-lg p-8" data-category="company">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">会社</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <time class="text-gray-500 text-sm">2025年8月1日</time>
+                                </div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-3 hover:text-pink-primary transition duration-300">
+                                    <a href="#" class="hover:underline">ユーザー数3万人突破のお知らせ</a>
+                                </h2>
+                                <p class="text-gray-600 mb-4">
+                                    LoveCareサービスの累計ユーザー数が3万人を突破いたしました。多くの皆様にご利用いただき、心より感謝申し上げます。
+                                </p>
+                                <a href="#" class="text-pink-primary hover:underline font-semibold">続きを読む →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- ページネーション -->
+                <div class="mt-12 flex justify-center">
+                    <nav class="flex items-center space-x-2">
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50 transition duration-300">
+                            前へ
+                        </button>
+                        <button class="px-4 py-2 bg-pink-primary text-white rounded-lg">1</button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-300">2</button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-300">3</button>
+                        <span class="px-2 text-gray-500">...</span>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-300">10</button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-300">
+                            次へ
+                        </button>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ニュースレター登録 -->
+    <section class="bg-pink-gradient py-12">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center text-white">
+                <h2 class="text-2xl font-bold mb-4">最新情報をお届けします</h2>
+                <p class="mb-8">LoveCareの最新ニュースやサービスアップデート情報をメールでお知らせいたします。</p>
+                
+                <form class="flex flex-col sm:flex-row max-w-md mx-auto space-y-4 sm:space-y-0 sm:space-x-4">
+                    <input type="email" placeholder="メールアドレスを入力" 
+                        class="flex-1 px-4 py-3 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-pink-200">
+                    <button type="submit" class="bg-white text-pink-primary px-8 py-3 rounded-lg hover:bg-gray-100 transition duration-300 font-semibold">
+                        登録する
+                    </button>
+                </form>
+                
+                <p class="text-sm mt-4 opacity-90">
+                    ※配信停止はいつでも可能です。プライバシーポリシーに同意の上ご登録ください。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-pink-primary mb-4">LoveCare</h3>
+                    <p class="text-gray-300">恋愛の悩みを専門とするメンタルヘルスケアサービス</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">カウンセリング</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">チャット相談</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">瞑想コンテンツ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サポート</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="help.html" class="hover:text-pink-primary transition duration-300">ヘルプ・FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-pink-primary transition duration-300">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">企業情報</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="company.html" class="hover:text-pink-primary transition duration-300">会社概要</a></li>
+                        <li><a href="careers.html" class="hover:text-pink-primary transition duration-300">採用情報</a></li>
+                        <li><a href="news.html" class="hover:text-pink-primary transition duration-300">ニュース</a></li>
+                        <li><a href="partners.html" class="hover:text-pink-primary transition duration-300">パートナー</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 LoveCare株式会社. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの制御
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // ニュースフィルター機能
+        function filterNews(category) {
+            const newsItems = document.querySelectorAll('.news-item');
+            const filterButtons = document.querySelectorAll('.news-filter');
+            
+            // ボタンスタイル更新
+            filterButtons.forEach(button => {
+                button.classList.remove('active', 'bg-pink-primary', 'text-white');
+                button.classList.add('border', 'border-pink-primary', 'text-pink-primary');
+            });
+            
+            event.target.classList.add('active', 'bg-pink-primary', 'text-white');
+            event.target.classList.remove('border', 'border-pink-primary', 'text-pink-primary');
+            
+            // ニュース記事の表示制御
+            newsItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
