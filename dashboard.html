@@ -8,6 +8,690 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- ダッシュボード機能の完全修正 -->
+    <script>
+        // 認証状態チェック関数（localStorage版）
+        function requireAuth() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                alert('ログインが必要です。');
+                return false;
+            }
+            return true;
+        }
+        
+        // 通知表示関数
+        function showNotification(message, type = 'info') {
+            const colors = {
+                'info': 'bg-blue-500',
+                'success': 'bg-green-500',
+                'error': 'bg-red-500',
+                'warning': 'bg-yellow-500'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-info-circle"></i>
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // アニメーション
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // 5秒後に自動削除
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.parentElement.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // 全ての機能関数を確実に動作させる
+        function bookNewSession() {
+            console.log('bookNewSession called');
+            if (!requireAuth()) return;
+            
+            showNotification('セッション予約機能を開いています...', 'info');
+            
+            const bookingModal = `
+                <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50">
+                    <div class="flex items-center justify-center min-h-screen px-4">
+                        <div class="bg-white rounded-2xl max-w-2xl w-full p-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-bold text-gray-800">新しいセッションを予約</h3>
+                                <button onclick="closeBookingModal()" class="text-gray-500 hover:text-gray-700">
+                                    <i class="fas fa-times text-xl"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">相談内容</label>
+                                    <select id="booking-topic" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+                                        <option value="">選択してください</option>
+                                        <option value="communication">コミュニケーション改善</option>
+                                        <option value="anxiety">恋愛不安・嫉妬</option>
+                                        <option value="relationship">関係性の悩み</option>
+                                        <option value="dating">出会い・恋活</option>
+                                        <option value="breakup">別れ・復縁</option>
+                                        <option value="other">その他</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">希望日時</label>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <input type="date" id="booking-date" class="border border-gray-300 rounded-lg px-4 py-3">
+                                        <select id="booking-time" class="border border-gray-300 rounded-lg px-4 py-3">
+                                            <option value="">時間を選択</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="17:00">17:00</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">詳細・要望</label>
+                                    <textarea id="booking-details" rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3" 
+                                              placeholder="具体的な悩みや相談したい内容をお書きください"></textarea>
+                                </div>
+                                
+                                <div class="flex space-x-4">
+                                    <button onclick="submitBooking()" 
+                                            class="flex-1 bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
+                                        予約を確定
+                                    </button>
+                                    <button onclick="closeBookingModal()" 
+                                            class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition duration-300">
+                                        キャンセル
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', bookingModal);
+        }
+        
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            if (modal) modal.remove();
+        }
+        
+        function submitBooking() {
+            const topic = document.getElementById('booking-topic').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const details = document.getElementById('booking-details').value;
+            
+            if (!topic || !date || !time) {
+                showNotification('必要項目を入力してください', 'warning');
+                return;
+            }
+            
+            showNotification('予約リクエストを送信しました！カウンセラーからの確認をお待ちください。', 'success');
+            closeBookingModal();
+        }
+        
+        function bookEmergencySession() {
+            console.log('bookEmergencySession called');
+            if (!requireAuth()) return;
+            
+            const confirmEmergency = confirm(
+                '緊急相談を予約しますか？\n\n' +
+                '緊急相談は24時間以内にカウンセラーから連絡いたします。\n' +
+                '生命に関わる緊急事態の場合は、救急サービス（119番）や\n' +
+                '自殺防止ホットライン（#9999）にお電話ください。'
+            );
+            
+            if (confirmEmergency) {
+                showNotification('緊急相談リクエストを送信しました。24時間以内にご連絡いたします。', 'success');
+            }
+        }
+        
+        function openChat() {
+            console.log('openChat called');
+            if (!requireAuth()) return;
+            
+            // 既存のチャットウィンドウを閉じる
+            const existingChat = document.getElementById('chat-window');
+            if (existingChat) {
+                existingChat.remove();
+                return;
+            }
+            
+            const chatWindow = `
+                <div id="chat-window" class="fixed bottom-4 right-4 w-96 h-96 bg-white rounded-lg shadow-xl border z-50">
+                    <div class="bg-pink-500 text-white p-4 rounded-t-lg flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-comments"></i>
+                            <span class="font-semibold">24時間サポートチャット</span>
+                        </div>
+                        <button onclick="closeChat()" class="text-white hover:text-gray-200">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="chat-messages" class="h-64 overflow-y-auto p-4 space-y-3">
+                        <div class="flex items-start space-x-2">
+                            <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-robot text-pink-500 text-xs"></i>
+                            </div>
+                            <div class="bg-gray-100 rounded-lg p-2 max-w-xs">
+                                <p class="text-sm">こんにちは！何かお手伝いできることはありますか？</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border-t">
+                        <div class="flex space-x-2">
+                            <input id="chat-input" type="text" 
+                                   class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm" 
+                                   placeholder="メッセージを入力...">
+                            <button onclick="sendChatMessage()" 
+                                    class="bg-pink-500 text-white px-3 py-2 rounded-lg hover:bg-pink-600">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', chatWindow);
+            
+            // Enter キーで送信
+            document.getElementById('chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+            
+            showNotification('チャットを開きました', 'success');
+        }
+        
+        function closeChat() {
+            const chatWindow = document.getElementById('chat-window');
+            if (chatWindow) chatWindow.remove();
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chat-messages');
+            
+            // ユーザーメッセージを追加
+            const userMessageHTML = `
+                <div class="flex items-start space-x-2 flex-row-reverse">
+                    <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-pink-500 text-xs"></i>
+                    </div>
+                    <div class="bg-pink-100 rounded-lg p-2 max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.insertAdjacentHTML('beforeend', userMessageHTML);
+            input.value = '';
+            
+            // 自動返信（模擬）
+            setTimeout(() => {
+                const responses = [
+                    'ありがとうございます。詳しくお聞かせください。',
+                    'そのような状況は辛いですね。カウンセラーとのセッションで詳しく相談されることをお勧めします。',
+                    'お気持ちをお聞かせいただき、ありがとうございます。24時間以内にカウンセラーからご連絡いたします。',
+                    'その件について、専門のカウンセラーに相談されることをお勧めします。セッションの予約はいかがですか？'
+                ];
+                
+                const botResponse = responses[Math.floor(Math.random() * responses.length)];
+                const botMessageHTML = `
+                    <div class="flex items-start space-x-2">
+                        <div class="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-pink-500 text-xs"></i>
+                        </div>
+                        <div class="bg-gray-100 rounded-lg p-2 max-w-xs">
+                            <p class="text-sm">${botResponse}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.insertAdjacentHTML('beforeend', botMessageHTML);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function startMeditation() {
+            console.log('startMeditation called');
+            if (!requireAuth()) return;
+            
+            showNotification('瞑想ライブラリを開いています...', 'info');
+            
+            // 瞑想選択モーダル
+            const meditationModal = `
+                <div id="meditation-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50">
+                    <div class="flex items-center justify-center min-h-screen px-4">
+                        <div class="bg-white rounded-2xl max-w-lg w-full p-8">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-om text-purple-500 text-4xl mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">瞑想を選択</h3>
+                                <p class="text-gray-600">今日の気分に合った瞑想をお選びください</p>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <button onclick="playMeditation('anxiety')" 
+                                        class="w-full bg-purple-100 hover:bg-purple-200 p-4 rounded-lg text-left transition duration-300">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">恋愛不安の緩和</h4>
+                                            <p class="text-sm text-gray-600">15分 • 心配事を手放す</p>
+                                        </div>
+                                        <i class="fas fa-play-circle text-purple-500 text-2xl"></i>
+                                    </div>
+                                </button>
+                                
+                                <button onclick="playMeditation('self-love')" 
+                                        class="w-full bg-purple-100 hover:bg-purple-200 p-4 rounded-lg text-left transition duration-300">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">自己肯定感向上</h4>
+                                            <p class="text-sm text-gray-600">20分 • 自分を愛する</p>
+                                        </div>
+                                        <i class="fas fa-play-circle text-purple-500 text-2xl"></i>
+                                    </div>
+                                </button>
+                                
+                                <button onclick="playMeditation('communication')" 
+                                        class="w-full bg-purple-100 hover:bg-purple-200 p-4 rounded-lg text-left transition duration-300">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">関係性改善</h4>
+                                            <p class="text-sm text-gray-600">12分 • つながりを深める</p>
+                                        </div>
+                                        <i class="fas fa-play-circle text-purple-500 text-2xl"></i>
+                                    </div>
+                                </button>
+                            </div>
+                            
+                            <button onclick="closeMeditationModal()" 
+                                    class="w-full mt-6 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition duration-300">
+                                閉じる
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', meditationModal);
+        }
+        
+        function closeMeditationModal() {
+            const modal = document.getElementById('meditation-modal');
+            if (modal) modal.remove();
+        }
+        
+        function playMeditation(type) {
+            console.log('playMeditation called with type:', type);
+            closeMeditationModal();
+            
+            const meditationData = {
+                anxiety: {
+                    title: '恋愛不安の緩和',
+                    duration: 15,
+                    description: '心配事を手放し、安らぎを見つける瞑想'
+                },
+                'self-love': {
+                    title: '自己肯定感向上',
+                    duration: 20,
+                    description: '自分自身を愛し、受け入れる瞑想'
+                },
+                communication: {
+                    title: '関係性改善',
+                    duration: 12,
+                    description: 'パートナーとのつながりを深める瞑想'
+                }
+            };
+            
+            const meditation = meditationData[type];
+            
+            showNotification(`「${meditation.title}」を開始します（${meditation.duration}分）`, 'success');
+            
+            // 瞑想プレーヤーのモーダルを表示
+            const playerHTML = `
+                <div id="meditation-player" class="fixed inset-0 bg-black bg-opacity-75 z-50">
+                    <div class="flex items-center justify-center min-h-screen px-4">
+                        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+                            <i class="fas fa-om text-purple-500 text-6xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">${meditation.title}</h3>
+                            <p class="text-gray-600 mb-6">${meditation.description}</p>
+                            
+                            <div class="mb-6">
+                                <div class="text-4xl font-bold text-purple-600 mb-2" id="meditation-timer">
+                                    ${meditation.duration}:00
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-500 h-2 rounded-full transition-all duration-1000" 
+                                         id="meditation-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center space-x-4">
+                                <button onclick="pauseMeditation()" 
+                                        class="bg-purple-500 text-white p-3 rounded-full hover:bg-purple-600">
+                                    <i class="fas fa-pause"></i>
+                                </button>
+                                <button onclick="stopMeditation()" 
+                                        class="bg-red-500 text-white p-3 rounded-full hover:bg-red-600">
+                                    <i class="fas fa-stop"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', playerHTML);
+            
+            // タイマー開始
+            startMeditationTimer(meditation.duration);
+        }
+        
+        function startMeditationTimer(minutes) {
+            let totalSeconds = minutes * 60;
+            let currentSeconds = totalSeconds;
+            
+            window.meditationInterval = setInterval(() => {
+                currentSeconds--;
+                
+                const mins = Math.floor(currentSeconds / 60);
+                const secs = currentSeconds % 60;
+                
+                document.getElementById('meditation-timer').textContent = 
+                    `${mins}:${secs.toString().padStart(2, '0')}`;
+                
+                const progress = ((totalSeconds - currentSeconds) / totalSeconds) * 100;
+                document.getElementById('meditation-progress').style.width = progress + '%';
+                
+                if (currentSeconds <= 0) {
+                    clearInterval(window.meditationInterval);
+                    showNotification('瞑想が完了しました！お疲れ様でした。', 'success');
+                    stopMeditation();
+                }
+            }, 1000);
+        }
+        
+        function pauseMeditation() {
+            if (window.meditationInterval) {
+                clearInterval(window.meditationInterval);
+                window.meditationInterval = null;
+                showNotification('瞑想を一時停止しました', 'info');
+            }
+        }
+        
+        function stopMeditation() {
+            if (window.meditationInterval) {
+                clearInterval(window.meditationInterval);
+                window.meditationInterval = null;
+            }
+            
+            const player = document.getElementById('meditation-player');
+            if (player) player.remove();
+        }
+        
+        function downloadWorkbook() {
+            console.log('downloadWorkbook called');
+            if (!requireAuth()) return;
+            
+            showNotification('ワークブックをダウンロードしています...', 'info');
+            
+            // 模擬ダウンロード
+            setTimeout(() => {
+                showNotification('コミュニケーション改善ワークブックをダウンロードしました！', 'success');
+                // 実際のPDFダウンロードリンクを生成
+                const link = document.createElement('a');
+                link.href = '#'; // 実際のPDFファイルのURL
+                link.download = 'LoveCare_Communication_Workbook.pdf';
+                // link.click(); // 実際の環境では有効化
+            }, 2000);
+        }
+        
+        function manageBilling() {
+            console.log('manageBilling called');
+            if (!requireAuth()) return;
+            
+            showNotification('請求管理機能を開いています...', 'info');
+            
+            const billingModal = `
+                <div id="billing-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50">
+                    <div class="flex items-center justify-center min-h-screen px-4">
+                        <div class="bg-white rounded-2xl max-w-md w-full p-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-bold text-gray-800">請求設定管理</h3>
+                                <button onclick="closeBillingModal()" class="text-gray-500 hover:text-gray-700">
+                                    <i class="fas fa-times text-xl"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-2">現在のプラン</h4>
+                                    <p class="text-gray-600">プレミアムプラン - ¥9,800/月</p>
+                                    <p class="text-sm text-gray-500">次回更新: 2024年1月27日</p>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-2">支払い方法</h4>
+                                    <p class="text-gray-600">**** **** **** 1234</p>
+                                    <p class="text-sm text-gray-500">有効期限: 12/27</p>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <button class="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition duration-300">
+                                        支払い方法を変更
+                                    </button>
+                                    <button class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition duration-300">
+                                        領収書をダウンロード
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', billingModal);
+        }
+        
+        function closeBillingModal() {
+            const modal = document.getElementById('billing-modal');
+            if (modal) modal.remove();
+        }
+        
+        function cancelSubscription() {
+            console.log('cancelSubscription called');
+            if (!requireAuth()) return;
+            
+            const confirmCancel = confirm(
+                '⚠️ サブスクリプション管理\n\n' +
+                'この操作を実行しますか？\n\n' +
+                '• 一時停止: 最大3ヶ月まで\n' +
+                '• 解約: 即座に利用停止\n\n' +
+                '解約後も現在の請求期間の終了（2024年1月27日）まで' +
+                'サービスをご利用いただけます。'
+            );
+            
+            if (confirmCancel) {
+                showNotification('解約処理を開始しました。詳細は後ほどメールでお送りします。', 'success');
+            }
+        }
+        
+        function joinSession(sessionId) {
+            console.log('joinSession called with sessionId:', sessionId);
+            if (!requireAuth()) return;
+            
+            showNotification('セッションに参加しています...', 'info');
+            
+            const meetingModal = `
+                <div id="meeting-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50">
+                    <div class="flex items-center justify-center min-h-screen px-4">
+                        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+                            <i class="fas fa-video text-pink-500 text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">セッションに参加</h3>
+                            <p class="text-gray-600 mb-6">ビデオ通話が開始されます</p>
+                            
+                            <div class="space-y-4 text-left mb-6">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <span class="text-sm">カメラ・マイクの準備をお願いします</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-clock text-blue-500"></i>
+                                    <span class="text-sm">セッション時間: 50分</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-shield-alt text-red-500"></i>
+                                    <span class="text-sm">録画・録音は行われません</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-4">
+                                <button onclick="startMeeting()" class="flex-1 bg-pink-500 text-white py-3 rounded-lg hover:bg-pink-600 transition duration-300">
+                                    参加する
+                                </button>
+                                <button onclick="closeMeetingModal()" class="flex-1 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition duration-300">
+                                    キャンセル
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', meetingModal);
+        }
+        
+        function startMeeting() {
+            showNotification('ビデオ通話を開始しています...', 'success');
+            closeMeetingModal();
+            // 実際の環境では Zoom や Google Meet のURLを開く
+            // window.open('https://zoom.us/j/123456789', '_blank');
+        }
+        
+        function closeMeetingModal() {
+            const modal = document.getElementById('meeting-modal');
+            if (modal) modal.remove();
+        }
+        
+        function rescheduleSession(sessionId) {
+            console.log('rescheduleSession called with sessionId:', sessionId);
+            if (!requireAuth()) return;
+            
+            const rescheduleModal = `
+                <div id="reschedule-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50">
+                    <div class="flex items-center justify-center min-h-screen px-4">
+                        <div class="bg-white rounded-2xl max-w-md w-full p-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">セッション変更</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">新しい希望日</label>
+                                    <input type="date" id="reschedule-date" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">新しい希望時間</label>
+                                    <select id="reschedule-time" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+                                        <option value="">時間を選択</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="17:00">17:00</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">変更理由</label>
+                                    <textarea id="reschedule-reason" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-3" 
+                                              placeholder="変更理由をお聞かせください"></textarea>
+                                </div>
+                                
+                                <div class="flex space-x-4">
+                                    <button onclick="submitReschedule('${sessionId}')" 
+                                            class="flex-1 bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition duration-300">
+                                        変更リクエスト
+                                    </button>
+                                    <button onclick="closeRescheduleModal()" 
+                                            class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition duration-300">
+                                        キャンセル
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', rescheduleModal);
+        }
+        
+        function closeRescheduleModal() {
+            const modal = document.getElementById('reschedule-modal');
+            if (modal) modal.remove();
+        }
+        
+        function submitReschedule(sessionId) {
+            const date = document.getElementById('reschedule-date').value;
+            const time = document.getElementById('reschedule-time').value;
+            const reason = document.getElementById('reschedule-reason').value;
+            
+            if (!date || !time) {
+                showNotification('日時を選択してください', 'warning');
+                return;
+            }
+            
+            showNotification('変更リクエストを送信しました！カウンセラーからの確認をお待ちください。', 'success');
+            closeRescheduleModal();
+        }
+        
+        // サブスクリプション表示を更新
+        function updateSubscriptionDisplay() {
+            const subscriptionElements = document.querySelectorAll('.subscription-status');
+            subscriptionElements.forEach(element => {
+                element.innerHTML = '<p class="text-lg font-semibold text-pink-600">プレミアムプラン</p>';
+            });
+        }
+        
+        console.log('Dashboard functions loaded and ready!');
+    </script>
+    
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -34,17 +718,34 @@
                 </div>
                 
                 <div class="hidden md:flex items-center space-x-6">
-                    <a href="help.html" class="text-gray-700 hover:text-pink-500 transition duration-300">ヘルプ</a>
-                    <a href="contact.html" class="text-gray-700 hover:text-pink-500 transition duration-300">お問い合わせ</a>
-                    <div class="relative group">
-                        <button class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                    <div class="relative">
+                        <button id="services-dropdown-btn-dashboard" class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                            サービス <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                        </button>
+                        <div id="services-dropdown-dashboard" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
+                            <a href="dashboard.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ダッシュボード</a>
+                            <a href="help.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ヘルプセンター</a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="company-dropdown-btn-dashboard" class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
                             企業情報 <i class="fas fa-chevron-down ml-1 text-sm"></i>
                         </button>
-                        <div class="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300">
+                        <div id="company-dropdown-dashboard" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
                             <a href="company.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">会社概要</a>
                             <a href="news.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ニュース</a>
                             <a href="careers.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">採用情報</a>
                             <a href="partners.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">パートナー</a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="support-dropdown-btn-dashboard" class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                            サポート <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                        </button>
+                        <div id="support-dropdown-dashboard" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
+                            <a href="contact.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">お問い合わせ</a>
+                            <a href="terms-of-service.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">利用規約</a>
+                            <a href="privacy-policy.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">プライバシーポリシー</a>
                         </div>
                     </div>
                 </div>
@@ -66,7 +767,7 @@
                             <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-pink-50">請求設定</a>
                             <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-pink-50">サポート</a>
                             <hr class="my-2">
-                            <button onclick="authService.logout()" class="block w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">
+                            <button onclick="logout()" class="block w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">
                                 ログアウト
                             </button>
                         </div>
@@ -332,7 +1033,7 @@
             <h2 class="text-2xl font-bold text-gray-800 mb-4">ログインが必要です</h2>
             <p class="text-gray-600 mb-8">ダッシュボードにアクセスするには、アカウントにログインしてください。</p>
             <div class="space-y-4">
-                <button onclick="authService.showAuthModal()" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
+                <button onclick="showSimpleLogin()" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
                     ログイン / 新規登録
                 </button>
                 <a href="index.html" class="block w-full bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition duration-300">
@@ -345,13 +1046,16 @@
     <!-- Socket.IO -->
     <script src="/socket.io/socket.io.js"></script>
     
-    <!-- Scripts -->
-    <script type="module" src="firebase-config.js"></script>
-    <script type="module" src="auth.js"></script>
+    <!-- Scripts (Firebase disabled for demo) -->
+    <!-- <script type="module" src="firebase-config.js"></script> -->
+    <!-- <script type="module" src="auth.js"></script> -->
     <script src="js/chat.js"></script>
     <script src="js/booking.js"></script>
     <script src="js/meditation.js"></script>
     <script src="js/dashboard.js"></script>
+    
+    <!-- ドロップダウンメニュー制御 -->
+    <script src="js/dropdown.js"></script>
     
     <script>
         // User menu toggle
@@ -368,6 +1072,173 @@
                 menu.classList.add('hidden');
             }
         });
+    </script>
+    
+    <!-- ログインモーダル -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-8 relative">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">ログイン</h3>
+                    <p class="text-gray-600">LoveCareダッシュボードにアクセス</p>
+                </div>
+                
+                <form id="simple-login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">メールアドレス</label>
+                        <input type="email" id="login-email" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition duration-300">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">パスワード</label>
+                        <input type="password" id="login-password" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition duration-300">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition duration-300">
+                        ログイン
+                    </button>
+                </form>
+                
+                <div class="mt-6 space-y-3">
+                    <button onclick="showRegisterForm()" 
+                            class="w-full bg-white border-2 border-pink-500 text-pink-500 py-3 rounded-lg font-semibold hover:bg-pink-50 transition duration-300">
+                        新規登録
+                    </button>
+                    
+                    <div class="text-center">
+                        <button onclick="demoLogin()" class="text-pink-500 hover:text-pink-600 text-sm font-medium">
+                            デモアカウントでログイン
+                        </button>
+                    </div>
+                </div>
+                
+                <button onclick="closeLoginModal()" 
+                        class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // シンプルログイン機能
+        function showSimpleLogin() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+        
+        function showRegisterForm() {
+            closeLoginModal();
+            // 新規登録ページに移動
+            window.location.href = 'register.html';
+        }
+        
+        function demoLogin() {
+            // デモ用のログイン処理
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', 'demo@lovecare.jp');
+            localStorage.setItem('userName', 'デモユーザー');
+            
+            closeLoginModal();
+            location.reload(); // ページを再読み込みして認証状態を更新
+        }
+        
+        // ログインフォーム送信処理
+        document.getElementById('simple-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // 簡単なバリデーション
+            if (!email || !password) {
+                alert('メールアドレスとパスワードを入力してください。');
+                return;
+            }
+            
+            // デモ用の認証処理（実際の認証に置き換え可能）
+            if (email && password) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', email.split('@')[0]);
+                
+                closeLoginModal();
+                location.reload(); // ページを再読み込みして認証状態を更新
+            }
+        });
+        
+        // ページ読み込み時に認証状態をチェック
+        function checkAuthStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userName = localStorage.getItem('userName');
+            
+            if (isLoggedIn === 'true') {
+                // ログイン状態のUI表示
+                const authRequired = document.querySelector('.auth-required');
+                const guestOnly = document.querySelector('.guest-only');
+                
+                if (authRequired) authRequired.style.display = 'block';
+                if (guestOnly) guestOnly.style.display = 'none';
+                
+                // ユーザー名を表示
+                const userInfoElements = document.querySelectorAll('.user-info');
+                userInfoElements.forEach(element => {
+                    element.textContent = userName || 'ユーザー';
+                });
+                
+                // サブスクリプション状態を更新
+                updateSubscriptionDisplay();
+                
+                // ダッシュボードデータを読み込み
+                setTimeout(() => {
+                    console.log('Loading dashboard data...');
+                    // 模擬的なデータ読み込み完了通知
+                    showNotification('ダッシュボードを読み込みました', 'success');
+                }, 1000);
+            } else {
+                // ゲスト状態のUI表示
+                const authRequired = document.querySelector('.auth-required');
+                const guestOnly = document.querySelector('.guest-only');
+                
+                if (authRequired) authRequired.style.display = 'none';
+                if (guestOnly) guestOnly.style.display = 'block';
+            }
+        }
+        
+        // ログアウト機能
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            location.reload();
+        }
+        
+        // ページ読み込み時に認証状態をチェック
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            initializeDropdowns(); // ドロップダウンも初期化
+        });
+        
+        // ESCキーでモーダルを閉じる
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLoginModal();
+            }
+        });
+        
+        // モーダル背景クリックで閉じる
+        document.getElementById('login-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
+        });
+        
+        console.log('Dashboard ready with all functions loaded!');
     </script>
 </body>
 </html>

@@ -35,27 +35,39 @@
                 </div>
                 
                 <div class="hidden md:flex items-center space-x-6">
-                    <div class="relative group">
-                        <button class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                    <div class="relative">
+                        <button id="services-dropdown-btn" class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
                             サービス <i class="fas fa-chevron-down ml-1 text-sm"></i>
                         </button>
-                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300">
+                        <div id="services-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
                             <a href="dashboard.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ダッシュボード</a>
                             <a href="help.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ヘルプセンター</a>
                         </div>
                     </div>
-                    <div class="relative group">
-                        <button class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                    <div class="relative">
+                        <button id="company-dropdown-btn" class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
                             企業情報 <i class="fas fa-chevron-down ml-1 text-sm"></i>
                         </button>
-                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300">
+                        <div id="company-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
                             <a href="company.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">会社概要</a>
                             <a href="news.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ニュース</a>
                             <a href="careers.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">採用情報</a>
                             <a href="partners.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">パートナー</a>
                         </div>
                     </div>
-                    <a href="contact.html" class="text-gray-700 hover:text-pink-500 transition duration-300">お問い合わせ</a>
+                    <div class="relative">
+                        <button id="support-dropdown-btn" class="text-gray-700 hover:text-pink-500 transition duration-300 flex items-center">
+                            サポート <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                        </button>
+                        <div id="support-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
+                            <a href="contact.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">お問い合わせ</a>
+                            <a href="terms-of-service.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">利用規約</a>
+                            <a href="privacy-policy.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">プライバシーポリシー</a>
+                        </div>
+                    </div>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-pink-500 transition duration-300 font-semibold">
+                        ログイン
+                    </a>
                     <a href="register.html" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition duration-300">
                         無料登録
                     </a>
@@ -646,5 +658,8 @@
     
     <script src="js/chat.js"></script>
     <script src="js/script.js"></script>
+    
+    <!-- ドロップダウンメニュー制御 -->
+    <script src="js/dropdown.js"></script>
 </body>
 </html>

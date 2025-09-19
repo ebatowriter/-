@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Debug Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Test functions
+        function testAlert() {
+            alert('Button clicked successfully!');
+            console.log('testAlert function called');
+        }
+        
+        function bookNewSession() {
+            alert('📅 セッション予約\n\n利用可能なセッション:\n• 恋愛カウンセリング (50分)\n• カップル相談 (60分)\n• コミュニケーション改善 (40分)\n\n⏰ 利用可能時間:\n平日 10:00-18:00\n土曜 10:00-16:00\n\nこの機能は開発中です。');
+            console.log('bookNewSession function called');
+        }
+        
+        console.log('Debug script loaded');
+    </script>
+</head>
+<body class="bg-gray-50 p-8">
+    <h1 class="text-2xl font-bold mb-6">Button Debug Test</h1>
+    
+    <div class="space-y-4">
+        <button onclick="testAlert()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            Test Alert Button
+        </button>
+        
+        <button onclick="bookNewSession()" class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600">
+            Test Session Booking
+        </button>
+        
+        <button onclick="console.log('Direct console.log')" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+            Direct Console Log
+        </button>
+    </div>
+</body>
+</html>

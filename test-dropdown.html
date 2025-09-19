@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dropdown Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="p-8">
+        <h1 class="text-2xl font-bold mb-4">ドロップダウンテスト</h1>
+        
+        <div class="relative inline-block">
+            <button id="services-dropdown-btn" class="bg-blue-500 text-white px-4 py-2 rounded flex items-center">
+                サービス <i class="fas fa-chevron-down ml-1 text-sm"></i>
+            </button>
+            <div id="services-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible transition duration-300 z-50">
+                <a href="dashboard.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ダッシュボード</a>
+                <a href="help.html" class="block px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-500 transition duration-300">ヘルプセンター</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/dropdown.js"></script>
+</body>
+</html>
