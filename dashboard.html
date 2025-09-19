@@ -88,7 +88,7 @@
                         <p class="text-gray-500 text-sm">今月のセッション</p>
                         <p class="text-2xl font-bold text-gray-800" id="monthly-sessions">2</p>
                     </div>
-                    <i class="fas fa-video text-pink-500 text-2xl"></i>
+                    <i class="fas fa-calendar-alt text-pink-500 text-2xl"></i>
                 </div>
             </div>
             
@@ -163,7 +163,7 @@
                             <i class="fas fa-comments text-pink-500 mr-2"></i>
                             最近のチャット
                         </h2>
-                        <button onclick="openChat()" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition duration-300">
+                        <button onclick="openChat()" class="chat-open-btn bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition duration-300">
                             チャットを開く
                         </button>
                     </div>
@@ -211,7 +211,7 @@
                             緊急相談を予約
                         </button>
                         
-                        <button onclick="openChat()" class="w-full bg-pink-500 text-white p-3 rounded-lg hover:bg-pink-600 transition duration-300 text-left">
+                        <button onclick="openChat()" class="chat-open-btn w-full bg-pink-500 text-white p-3 rounded-lg hover:bg-pink-600 transition duration-300 text-left">
                             <i class="fas fa-comments mr-2"></i>
                             チャットで相談
                         </button>
@@ -326,9 +326,15 @@
         </div>
     </div>
 
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    
     <!-- Scripts -->
     <script type="module" src="firebase-config.js"></script>
     <script type="module" src="auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/meditation.js"></script>
     <script src="js/dashboard.js"></script>
     
     <script>

@@ -2,11 +2,12 @@
   "name": "love-mental-health-subscription",
   "version": "1.0.0",
   "description": "恋愛メンタルヘルスサブスクリプションサービス",
-  "main": "index.html",
+  "main": "server.js",
   "scripts": {
-    "dev": "live-server --port=3000 --host=0.0.0.0",
-    "build": "echo 'Static site ready for deployment'",
-    "start": "live-server --port=3000 --host=0.0.0.0"
+    "dev": "nodemon server.js",
+    "build": "echo 'Server ready for deployment'",
+    "start": "node server.js",
+    "static": "live-server --port=3000 --host=0.0.0.0"
   },
   "keywords": [
     "恋愛",
@@ -17,9 +18,14 @@
   "author": "GenSpark AI",
   "license": "MIT",
   "devDependencies": {
-    "live-server": "^1.2.2"
+    "live-server": "^1.2.2",
+    "nodemon": "^3.0.1"
   },
   "dependencies": {
-    "pm2": "^6.0.11"
+    "pm2": "^6.0.11",
+    "express": "^4.18.2",
+    "socket.io": "^4.7.5",
+    "cors": "^2.8.5",
+    "firebase-admin": "^11.11.1"
   }
 }

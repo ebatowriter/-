@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ヘルプ・よくある質問 | LoveCare - 恋愛の悩みを解決するメンタルヘルスケア</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+        }
+        
+        .bg-pink-gradient {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+        }
+        
+        .text-pink-primary {
+            color: var(--pink-600);
+        }
+        
+        .bg-pink-primary {
+            background-color: var(--pink-600);
+        }
+        
+        .border-pink-primary {
+            border-color: var(--pink-600);
+        }
+        
+        .hover\\:bg-pink-700:hover {
+            background-color: var(--pink-700);
+        }
+        
+        .bg-pink-50 {
+            background-color: var(--pink-50);
+        }
+        
+        .text-pink-800 {
+            color: var(--pink-800);
+        }
+        
+        .focus\\:border-pink-primary:focus {
+            border-color: var(--pink-600);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+    <!-- ナビゲーション -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-pink-primary">LoveCare</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ホーム</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ダッシュボード</a>
+                    <a href="help.html" class="text-pink-primary font-semibold">ヘルプ・FAQ</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-pink-primary transition duration-300">お問い合わせ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-primary focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="min-h-screen py-12">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <!-- ページヘッダー -->
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl font-bold text-pink-primary mb-4">ヘルプ・よくある質問</h1>
+                    <p class="text-gray-600">LoveCareサービスに関するよくある質問と回答をご紹介します。</p>
+                </div>
+
+                <!-- 検索バー -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <div class="flex items-center space-x-4">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="質問を検索してください..."
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:border-pink-primary focus:ring-2 focus:ring-pink-200 transition duration-300">
+                    </div>
+                </div>
+
+                <!-- カテゴリタブ -->
+                <div class="bg-white rounded-lg shadow-lg mb-8">
+                    <div class="border-b border-gray-200">
+                        <nav class="-mb-px flex space-x-8 px-6" aria-label="Tabs">
+                            <button onclick="showCategory('all')" class="category-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm active">
+                                すべて
+                            </button>
+                            <button onclick="showCategory('service')" class="category-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                                サービス
+                            </button>
+                            <button onclick="showCategory('subscription')" class="category-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                                料金・支払い
+                            </button>
+                            <button onclick="showCategory('technical')" class="category-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                                技術的な問題
+                            </button>
+                            <button onclick="showCategory('account')" class="category-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                                アカウント
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- FAQ アコーディオン -->
+                <div id="faqContainer" class="space-y-4">
+                    
+                    <!-- サービス関連 -->
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="service">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">LoveCareとはどのようなサービスですか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600">LoveCareは恋愛の悩みに特化したオンラインメンタルヘルスケアサービスです。専門のカウンセラーによるカウンセリング、24時間対応のチャット相談、瞑想コンテンツなどを通じて、恋愛に関する様々な悩みをサポートします。</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="service">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">どのような相談ができますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600 mb-3">以下のような恋愛に関する幅広い相談に対応しています：</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>恋人との関係の悩み</li>
+                                <li>失恋からの立ち直り</li>
+                                <li>出会いがない、恋愛への不安</li>
+                                <li>コミュニケーションの問題</li>
+                                <li>結婚への不安</li>
+                                <li>自己肯定感の向上</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 料金・支払い関連 -->
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="subscription">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">料金プランはどのようになっていますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <div class="text-gray-600">
+                                <p class="mb-3">3つの料金プランをご用意しています：</p>
+                                <ul class="space-y-2">
+                                    <li><strong>ベーシックプラン：</strong> 月額2,980円（税込）- チャット相談、瞑想コンテンツ</li>
+                                    <li><strong>スタンダードプラン：</strong> 月額4,980円（税込）- 月1回カウンセリング + ベーシック機能</li>
+                                    <li><strong>プレミアムプラン：</strong> 月額7,980円（税込）- 無制限カウンセリング + 全機能</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="subscription">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">支払い方法は何がありますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600 mb-3">以下の支払い方法に対応しています：</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>クレジットカード（Visa, Mastercard, JCB, American Express, Diners Club）</li>
+                                <li>デビットカード</li>
+                                <li>銀行振込</li>
+                                <li>コンビニ決済</li>
+                                <li>PayPal</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="subscription">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">解約はいつでもできますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600">はい、いつでも解約可能です。マイページの「プラン変更・解約」から手続きができます。解約手数料は一切かかりません。解約申請をいただくと、次回更新日から解約となります。</p>
+                        </div>
+                    </div>
+
+                    <!-- アカウント関連 -->
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="account">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">アカウントの作成方法を教えてください</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <div class="text-gray-600">
+                                <p class="mb-3">アカウント作成は簡単です：</p>
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>トップページの「無料で始める」ボタンをクリック</li>
+                                    <li>メールアドレスとパスワードを入力</li>
+                                    <li>届いた認証メールのリンクをクリック</li>
+                                    <li>基本情報を入力して登録完了</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="account">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">パスワードを忘れてしまいました</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600">ログインページの「パスワードを忘れた方」をクリックし、登録メールアドレスを入力してください。パスワード再設定用のメールをお送りします。メールが届かない場合は、迷惑メールフォルダもご確認ください。</p>
+                        </div>
+                    </div>
+
+                    <!-- 技術的な問題 -->
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="technical">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">サイトにログインできません</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <div class="text-gray-600">
+                                <p class="mb-3">以下をお試しください：</p>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>メールアドレスとパスワードの入力ミスがないか確認</li>
+                                    <li>ブラウザのキャッシュをクリア</li>
+                                    <li>別のブラウザでお試しください</li>
+                                    <li>パスワードリセット機能をご利用ください</li>
+                                </ul>
+                                <p class="mt-3">それでも解決しない場合は、サポートまでお問い合わせください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="technical">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">チャットが正常に動作しません</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <div class="text-gray-600">
+                                <p class="mb-3">チャット機能に問題がある場合：</p>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>ブラウザでJavaScriptが有効になっているか確認</li>
+                                    <li>ページを再読み込みしてみる</li>
+                                    <li>推奨ブラウザ（Chrome、Firefox、Safari、Edge）をご利用ください</li>
+                                    <li>インターネット接続が安定しているか確認</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- その他 -->
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="service">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">カウンセラーは選べますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600">はい、お選びいただけます。カウンセラー一覧から、専門分野、経歴、相談者の評価などを参考にしてお選びください。初回は複数のカウンセラーとお話しいただき、最適な方を見つけていただくことも可能です。</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="service">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">プライバシーは守られますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600">はい、厳重に守られます。SSL暗号化通信により情報は保護され、カウンセラーは守秘義務を徹底しています。相談内容が第三者に漏れることは一切ありません。詳細は<a href="privacy-policy.html" class="text-pink-primary hover:underline">プライバシーポリシー</a>をご確認ください。</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg shadow-lg" data-category="technical">
+                        <button class="faq-question w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-800">スマートフォンでも利用できますか？</h3>
+                                <svg class="w-5 h-5 text-pink-primary transform transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-6">
+                            <p class="text-gray-600">はい、スマートフォン・タブレット・パソコンのすべてでご利用いただけます。レスポンシブデザインにより、どの端末でも快適にサービスをご利用いただけます。専用アプリは現在開発中です。</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- お問い合わせセクション -->
+                <div class="bg-white rounded-lg shadow-lg p-8 mt-12">
+                    <div class="text-center">
+                        <h2 class="text-2xl font-bold text-pink-primary mb-4">解決しませんでしたか？</h2>
+                        <p class="text-gray-600 mb-6">上記で解決しない場合は、お気軽にお問い合わせください。</p>
+                        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="contact.html" class="bg-pink-primary text-white px-8 py-3 rounded-lg hover:bg-pink-700 transition duration-300 font-semibold">
+                                お問い合わせ
+                            </a>
+                            <a href="tel:03-1234-5678" class="border border-pink-primary text-pink-primary px-8 py-3 rounded-lg hover:bg-pink-50 transition duration-300 font-semibold">
+                                電話で相談: 03-1234-5678
+                            </a>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-4">受付時間: 平日 10:00～18:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-pink-primary mb-4">LoveCare</h3>
+                    <p class="text-gray-300">恋愛の悩みを専門とするメンタルヘルスケアサービス</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">カウンセリング</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">チャット相談</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">瞑想コンテンツ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サポート</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="help.html" class="hover:text-pink-primary transition duration-300">ヘルプ・FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-pink-primary transition duration-300">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">法的情報</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="terms-of-service.html" class="hover:text-pink-primary transition duration-300">利用規約</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-pink-primary transition duration-300">プライバシーポリシー</a></li>
+                        <li><a href="commercial-law.html" class="hover:text-pink-primary transition duration-300">特定商取引法に基づく表記</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 LoveCare株式会社. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの制御
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // FAQ アコーディオン制御
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // カテゴリタブ制御
+        function showCategory(category) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const tabs = document.querySelectorAll('.category-tab');
+            
+            // タブの状態更新
+            tabs.forEach(tab => {
+                tab.classList.remove('active', 'border-pink-primary', 'text-pink-primary');
+                tab.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+            });
+            
+            event.target.classList.add('active', 'border-pink-primary', 'text-pink-primary');
+            event.target.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+            
+            // FAQ項目の表示制御
+            faqItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 検索機能
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const questionText = item.querySelector('.faq-question h3').textContent.toLowerCase();
+                const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // 初期化時のタブスタイル設定
+        document.addEventListener('DOMContentLoaded', function() {
+            const activeTab = document.querySelector('.category-tab.active');
+            if (activeTab) {
+                activeTab.classList.add('border-pink-primary', 'text-pink-primary');
+            }
+            
+            // 他のタブのスタイル設定
+            const inactiveTabs = document.querySelectorAll('.category-tab:not(.active)');
+            inactiveTabs.forEach(tab => {
+                tab.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+            });
+        });
+    </script>
+</body>
+</html>

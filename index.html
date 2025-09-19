@@ -91,7 +91,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
                     <div class="bg-white p-6 rounded-lg shadow-lg">
                         <div class="text-3xl font-bold text-pink-500 mb-2">月2回</div>
-                        <div class="text-pink-600">専門カウンセラーとの<br>オンライン面談</div>
+                        <div class="text-pink-600">専門カウンセラーとの<br>個別相談</div>
                     </div>
                     <div class="bg-white p-6 rounded-lg shadow-lg">
                         <div class="text-3xl font-bold text-pink-500 mb-2">専門性</div>
@@ -171,10 +171,10 @@
                 <!-- Feature 1 -->
                 <div class="bg-white p-8 rounded-xl shadow-lg text-center hover:shadow-xl transition duration-300">
                     <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-video text-pink-500 text-2xl"></i>
+                        <i class="fas fa-user-md text-pink-500 text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-pink-800 mb-4">オンライン面談</h3>
-                    <p class="text-pink-600 mb-4">月2回、恋愛専門カウンセラーとのマンツーマン面談</p>
+                    <h3 class="text-xl font-bold text-pink-800 mb-4">個別カウンセリング</h3>
+                    <p class="text-pink-600 mb-4">月2回、恋愛専門カウンセラーとのマンツーマン相談</p>
                     <div class="text-pink-500 font-semibold">50分 × 月2回</div>
                 </div>
                 
@@ -238,7 +238,7 @@
                             <ul class="text-left space-y-4 mb-8">
                                 <li class="flex items-center">
                                     <i class="fas fa-check text-pink-500 mr-3"></i>
-                                    <span>恋愛専門カウンセラーとの月2回面談（50分）</span>
+                                    <span>恋愛専門カウンセラーとの月2回個別相談（50分）</span>
                                 </li>
                                 <li class="flex items-center">
                                     <i class="fas fa-check text-pink-500 mr-3"></i>
@@ -621,6 +621,9 @@
         </div>
     </div>
 
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    
     <!-- Firebase Scripts -->
     <script type="module">
         import './firebase-config.js';
@@ -628,6 +631,7 @@
         import './payment.js';
     </script>
     
+    <script src="js/chat.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

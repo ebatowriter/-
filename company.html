@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会社概要 | LoveCare - 恋愛の悩みを解決するメンタルヘルスケア</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+        }
+        
+        .bg-pink-gradient {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+        }
+        
+        .text-pink-primary {
+            color: var(--pink-600);
+        }
+        
+        .bg-pink-primary {
+            background-color: var(--pink-600);
+        }
+        
+        .border-pink-primary {
+            border-color: var(--pink-600);
+        }
+        
+        .hover\\:bg-pink-700:hover {
+            background-color: var(--pink-700);
+        }
+        
+        .bg-pink-50 {
+            background-color: var(--pink-50);
+        }
+        
+        .text-pink-800 {
+            color: var(--pink-800);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+    <!-- ナビゲーション -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-pink-primary">LoveCare</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ホーム</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-pink-primary transition duration-300">ダッシュボード</a>
+                    <a href="company.html" class="text-pink-primary font-semibold">会社概要</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-pink-primary transition duration-300">お問い合わせ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-primary focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="bg-pink-gradient text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">会社概要</h1>
+                <p class="text-xl mb-8">すべての人が愛される喜びを感じられる世界を目指して</p>
+                <div class="flex justify-center items-center space-x-4">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-lg font-semibold">LoveCare株式会社</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="py-12">
+        <div class="container mx-auto px-6">
+            <!-- 企業理念セクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8 text-center">企業理念</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">愛と共感</h3>
+                            <p class="text-gray-600">すべての人が愛される価値があることを信じ、共感的なサポートを提供します</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">専門性</h3>
+                            <p class="text-gray-600">恋愛とメンタルヘルスの専門知識を活かし、質の高いサービスを提供します</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="bg-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">アクセシビリティ</h3>
+                            <p class="text-gray-600">誰もが気軽にメンタルヘルスケアにアクセスできる環境を構築します</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 会社情報セクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8">会社情報</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <table class="w-full text-gray-700">
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold w-32">会社名</td>
+                                    <td class="py-4">LoveCare株式会社</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">英語表記</td>
+                                    <td class="py-4">LoveCare Co., Ltd.</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">設立年月日</td>
+                                    <td class="py-4">2023年4月1日</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">資本金</td>
+                                    <td class="py-4">5,000万円</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">代表取締役</td>
+                                    <td class="py-4">田中 愛子</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 font-semibold">従業員数</td>
+                                    <td class="py-4">28名（2025年9月現在）</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div>
+                            <table class="w-full text-gray-700">
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold w-32">本社所在地</td>
+                                    <td class="py-4">〒150-0013<br>東京都渋谷区恵比寿1丁目1番1号<br>恵比寿ビル5階</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">電話番号</td>
+                                    <td class="py-4">03-1234-5678</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">FAX番号</td>
+                                    <td class="py-4">03-1234-5679</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-4 font-semibold">メール</td>
+                                    <td class="py-4">info@lovecare.co.jp</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 font-semibold">営業時間</td>
+                                    <td class="py-4">平日 10:00～18:00<br>（土日祝日を除く）</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 事業内容セクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8">事業内容</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">オンラインカウンセリング</h3>
+                                    <p class="text-gray-600">恋愛の悩みに特化した専門カウンセラーによるマンツーマン相談サービス</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/>
+                                        <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">チャット相談</h3>
+                                    <p class="text-gray-600">24時間365日対応のリアルタイムチャット相談システム</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">瞑想・リラクゼーション</h3>
+                                    <p class="text-gray-600">恋愛ストレス軽減を目的とした瞑想コンテンツとガイド音声</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">予約管理システム</h3>
+                                    <p class="text-gray-600">カウンセラーとのセッション予約や進捗管理を行うプラットフォーム</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a2 2 0 002 2h8a2 2 0 002-2V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">教育・セミナー</h3>
+                                    <p class="text-gray-600">恋愛コミュニケーションスキル向上のためのオンライン講座</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-pink-100 rounded-lg p-3 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-pink-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">コンテンツ制作</h3>
+                                    <p class="text-gray-600">恋愛心理学に基づく記事やガイドブックの企画・制作</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 沿革セクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8">沿革</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-primary text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2023
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2023年4月</h3>
+                                <p class="text-gray-600">LoveCare株式会社設立。恋愛特化型メンタルヘルスケアサービス「LoveCare」の開発を開始</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-primary text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2023
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2023年8月</h3>
+                                <p class="text-gray-600">ベータ版サービスリリース。限定ユーザーでのテスト運用開始</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-primary text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2024
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2024年2月</h3>
+                                <p class="text-gray-600">正式サービスリリース。一般向けサブスクリプションサービス開始</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-primary text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2024
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2024年6月</h3>
+                                <p class="text-gray-600">チャット機能実装。24時間対応サポート体制の構築</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-primary text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2024
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2024年10月</h3>
+                                <p class="text-gray-600">瞑想・リラクゼーションコンテンツを追加。ユーザー数1万人突破</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-500 text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2025
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2025年3月</h3>
+                                <p class="text-gray-600">AIカウンセリング機能のベータ版導入。カウンセラー増員（現在28名）</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-400 text-white rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold">
+                                2025
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">2025年9月</h3>
+                                <p class="text-gray-600">新サービス機能大幅リニューアル。ユーザー数3万人突破予定</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- アクセスマップセクション -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-pink-primary mb-8">アクセス</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">本社所在地</h3>
+                            <div class="space-y-2 text-gray-600 mb-6">
+                                <p><strong>住所：</strong> 〒150-0013 東京都渋谷区恵比寿1丁目1番1号 恵比寿ビル5階</p>
+                                <p><strong>最寄駅：</strong> JR山手線・湘南新宿ライン 恵比寿駅 東口徒歩3分</p>
+                                <p><strong>地下鉄：</strong> 東京メトロ日比谷線 恋比寿駅 1番出口徒歩1分</p>
+                            </div>
+                            
+                            <div class="bg-pink-50 p-4 rounded-lg border border-pink-200">
+                                <h4 class="font-semibold text-gray-800 mb-2">来社をお考えの方へ</h4>
+                                <p class="text-sm text-gray-600 mb-2">
+                                    ご来社の際は、事前にお電話またはメールでご連絡ください。
+                                </p>
+                                <p class="text-sm text-gray-600">
+                                    <strong>電話:</strong> 03-1234-5678<br>
+                                    <strong>メール:</strong> info@lovecare.co.jp
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <p>Google Mapの埋め込み<br>（実装時に地図を表示）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-pink-primary mb-4">LoveCare</h3>
+                    <p class="text-gray-300">恋愛の悩みを専門とするメンタルヘルスケアサービス</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">カウンセリング</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">チャット相談</a></li>
+                        <li><a href="dashboard.html" class="hover:text-pink-primary transition duration-300">瞑想コンテンツ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">サポート</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="help.html" class="hover:text-pink-primary transition duration-300">ヘルプ・FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-pink-primary transition duration-300">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">企業情報</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="company.html" class="hover:text-pink-primary transition duration-300">会社概要</a></li>
+                        <li><a href="terms-of-service.html" class="hover:text-pink-primary transition duration-300">利用規約</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-pink-primary transition duration-300">プライバシーポリシー</a></li>
+                        <li><a href="commercial-law.html" class="hover:text-pink-primary transition duration-300">特定商取引法に基づく表記</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 LoveCare株式会社. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの制御
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
